@@ -55,6 +55,27 @@
       }
     `;
 
+
+    // Visual representations of the actual buttons in the calibration window.
+    const AMS_CAL_BUTTON_CSS = `
+      #calibracao .ams-button-cell { white-space: nowrap; min-width: 125px; vertical-align: middle; }
+      #calibracao .ams-ui-btn {
+        display: inline-flex; box-sizing: border-box; align-items: center; justify-content: center;
+        padding: 5px 11px; min-height: 29px; border-radius: 7px;
+        border: 1px solid #777; background: #2d2d2d; color: #fff;
+        font: 600 12px/1.15 Arial, sans-serif; text-align: center;
+        letter-spacing: 0; cursor: default; user-select: none;
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.13);
+      }
+      #calibracao .ams-ui-btn.ams-ui-danger { background: #a6252b; border-color: #bd4f55; }
+      #calibracao .ams-ui-btn.ams-ui-muted { background: #3d3d3d; border-color: #616161; color: #a9a9a9; }
+      #calibracao .ams-ui-btn.ams-ui-tag { background: #242424; }
+      #calibracao .ams-ui-btn.ams-ui-tag::after { content: ""; }
+      #calibracao .ams-guide-link { text-decoration: underline; text-underline-offset: 2px; }
+      #ams-plots-diagnosticos { scroll-margin-top: 90px; }
+      @media (max-width: 600px) { #calibracao .ams-button-cell { min-width: 105px; } }
+    `;
+
     const iconMap = {
       'Eye Setup': ['cal-eye','Eye Setup'],
       'Head Pose Baseline': ['cal-headpose','Head Pose Baseline'],
@@ -89,7 +110,7 @@
 
       // CSS for the new normal/hover icon pairs supplied by the user.
       const style = doc.createElement('style');
-      style.textContent = EXTRA_CSS + '\n' + APTAG_CSS + '\n' + AMS_OUTPUT_CSS;
+      style.textContent = EXTRA_CSS + '\n' + APTAG_CSS + '\n' + AMS_OUTPUT_CSS + '\n' + AMS_CAL_BUTTON_CSS;
       doc.head.appendChild(style);
 
       // 02 — Interface / Tela principal: add World Cam presets control.
@@ -120,33 +141,136 @@
         recordingOutputHeading.remove();
       }
 
-      // 06 — Gravação / Iniciar: explain Gaze live vs Performance mode in step 02.
+      // 06 — Gravação / Iniciar: keep original items 01 and 04 (now 02).
       const recordingSection = doc.querySelector('#gravacao');
-      if(recordingSection) {
+      if (recordingSection) {
         const startHeading = Array.from(recordingSection.querySelectorAll('h3')).find(h =>
           /^Iniciar$/i.test((h.textContent || '').trim())
         );
-        const startSteps = startHeading && startHeading.nextElementSibling && startHeading.nextElementSibling.matches('ol.step-list')
-          ? startHeading.nextElementSibling
-          : null;
-        if(startSteps && startSteps.children.length >= 2) {
-          startSteps.children[1].innerHTML = 'Selecione <strong>Gaze live</strong> para visualizar o gaze durante a gravação ou <strong>Performance mode</strong> para visualizar somente a <strong>world camera</strong>. O <strong>Performance mode</strong> é indicado para computadores próximos aos requisitos mínimos, pois reduz a carga de processamento em tempo real.';
+        const startSteps = startHeading?.nextElementSibling?.matches('ol.step-list')
+          ? startHeading.nextElementSibling : null;
+        if (startSteps && startSteps.children.length >= 4) {
+          // Remove from last to first so the original fourth item survives.
+          startSteps.children[2].remove();
+          startSteps.children[1].remove();
         }
       }
 
-      // 05 — Rastreamento do olhar: replace button names with button artwork.
-      const calTable = doc.querySelector('#calibracao .table-wrap table');
-      if(calTable && calTable.tBodies.length) {
-        Array.from(calTable.tBodies[0].rows).forEach(row => {
-          const cell = row.cells[0];
-          if(!cell) return;
-          const label = (cell.textContent || '').trim();
-          const cfg = iconMap[label];
-          if(!cfg) return; // Gaze has no dedicated image in the supplied ZIP.
-          cell.textContent = '';
-          cell.className = 'control-icon-cell';
-          cell.appendChild(makeIconCell(doc,cfg[0],cfg[1]));
-        });
+      // 04 — Pupil setup is available for tuning, not a mandatory prerequisite.
+      const pupilSection = doc.querySelector('#ajuste');
+      if (pupilSection) {
+        const intro = pupilSection.querySelector('.section-intro');
+        if (intro) intro.innerHTML = 'O <strong>Pupil setup</strong> permite conferir e ajustar a identificação pupilar quando necessário. Não é um passo obrigatório para iniciar a calibração ou a gravação.';
+        const eyeSetupHeading = Array.from(pupilSection.querySelectorAll('h3')).find(h =>
+          /^Eye Setup$/i.test((h.textContent || '').trim())
+        );
+        if (eyeSetupHeading) eyeSetupHeading.textContent = 'Pupil setup';
+        const successNotice = Array.from(pupilSection.querySelectorAll('.callout.success')).find(c =>
+          /Configura[cç][aã]o conclu[ií]da/i.test(c.textContent || '')
+        );
+        if (successNotice) successNotice.innerHTML = '<strong>Configuração concluída:</strong> quando o Pupil setup é utilizado, o programa salva os parâmetros confirmados para a sessão. O ajuste é opcional e pode ser feito sempre que a segmentação pupilar precisar de refinamento.';
+      }
+
+      // 05 — Calibração: screenshot-matched button labels without obsolete Stop.
+      const calibrationSection = doc.querySelector('#calibracao');
+      if (calibrationSection) {
+        const table = calibrationSection.querySelector('.table-wrap table');
+        const tbody = table?.tBodies?.[0];
+        if (tbody) {
+          const buttonItems = [
+            ['Pupil setup', 'Permite verificar e ajustar a detecção pupilar, quando necessário. Não é um requisito para iniciar a calibração.', ''],
+            ['Head pose', 'Registra a referência de postura neutra da cabeça para a calibração.', ''],
+            ['Aptag: OFF', 'Ativa ou desativa o uso opcional de marcadores AprilTag (tag36h11) como referência geométrica da câmera POV.', 'ams-ui-tag'],
+            ['Start', 'Inicia uma nova coleta dos pontos de calibração.', ''],
+            ['Exit', 'Fecha a janela de calibração. Para finalizar e salvar uma calibração concluída, utilize Process.', 'ams-ui-danger'],
+            ['Process', 'Finaliza a coleta, verifica os resultados e salva a calibração.', 'ams-ui-muted'],
+            ['Continue', 'Retoma uma calibração iniciada, mantendo os pontos já coletados.', 'ams-ui-muted'],
+            ['Error report', 'Exibe os gráficos de erro da calibração. Consulte os ', 'ams-ui-muted'],
+            ['Reset', 'Apaga os pontos da calibração atual, permitindo reiniciar a coleta.', 'ams-ui-muted']
+          ];
+          tbody.replaceChildren();
+          for (const [label, description, styleClass] of buttonItems) {
+            const row = doc.createElement('tr');
+            const buttonCell = doc.createElement('td');
+            buttonCell.className = 'ams-button-cell';
+            const buttonVisual = doc.createElement('span');
+            buttonVisual.className = 'ams-ui-btn' + (styleClass ? ' ' + styleClass : '');
+            buttonVisual.textContent = label;
+            buttonVisual.setAttribute('role', 'img');
+            buttonVisual.setAttribute('aria-label', 'Botão ' + label);
+            buttonCell.append(buttonVisual);
+            const infoCell = doc.createElement('td');
+            infoCell.textContent = description;
+            if (label === 'Error report') {
+              const link = doc.createElement('a');
+              link.href = '#ams-plots-diagnosticos';
+              link.className = 'ams-guide-link';
+              link.textContent = 'plots diagnósticos gerados após o Process';
+              infoCell.append(link, doc.createTextNode('.'));
+            }
+            row.append(buttonCell, infoCell);
+            tbody.append(row);
+          }
+        }
+
+        // A real local anchor for the diagnostic figures.
+        const reportHeading = Array.from(calibrationSection.querySelectorAll('h3')).find(h =>
+          /Plots diagn[oó]sticos gerados ap[oó]s o Process/i.test(h.textContent || '')
+        );
+        if (reportHeading) reportHeading.id = 'ams-plots-diagnosticos';
+
+        // Pupil setup remains available, but is not a mandatory requirement.
+        const prepHeading = Array.from(calibrationSection.querySelectorAll('h3')).find(h =>
+          /Prepara[cç][aã]o obrigat[oó]ria/i.test(h.textContent || '')
+        );
+        if (prepHeading) {
+          prepHeading.textContent = 'Preparação da calibração';
+          const grid = prepHeading.nextElementSibling;
+          if (grid?.classList.contains('grid-2')) {
+            const cards = Array.from(grid.querySelectorAll('.card'));
+            const pupilSetupCard = cards.find(card => /Eye Setup da calibra[cç][aã]o/i.test(card.textContent || ''));
+            pupilSetupCard?.remove();
+            const headPoseCard = cards.find(card => /Head Pose Baseline/i.test(card.textContent || ''));
+            if (headPoseCard) {
+              const num = headPoseCard.querySelector('.card-number');
+              if (num) num.textContent = '1';
+              const h4 = headPoseCard.querySelector('h4');
+              if (h4) h4.textContent = 'Head pose';
+              const p = headPoseCard.querySelector('p');
+              if (p) p.innerHTML = 'Peça ao usuário para manter a cabeça em posição neutra e olhar para o centro. Clique em <strong>Head pose</strong> e aguarde a confirmação.';
+            }
+            const note = doc.createElement('p');
+            note.innerHTML = '<strong>Pupil setup é opcional:</strong> utilize-o apenas quando for necessário conferir ou ajustar a detecção pupilar.';
+            grid.insertAdjacentElement('afterend', note);
+          }
+        }
+
+        const movedHeadsetNotice = Array.from(calibrationSection.querySelectorAll('.callout')).find(c =>
+          /Headset mexeu\?/i.test(c.textContent || '')
+        );
+        if (movedHeadsetNotice) {
+          movedHeadsetNotice.innerHTML = '<strong>Headset mexeu?</strong> Refaça a referência pelo botão <strong>Head pose</strong>. Verifique o <strong>Pupil setup</strong> somente se a detecção pupilar exigir ajustes.';
+        }
+        const endingHeading = Array.from(calibrationSection.querySelectorAll('h3')).find(h =>
+          /^Encerrar e verificar$/i.test((h.textContent || '').trim())
+        );
+        const endingSteps = endingHeading?.nextElementSibling?.matches('ol.step-list')
+          ? endingHeading.nextElementSibling : null;
+        if (endingSteps?.children?.length >= 4) {
+          endingSteps.children[0].innerHTML = 'Se precisar de mais pontos, clique em <strong>Continue</strong>; para reiniciar a calibração, use <strong>Reset</strong>.';
+          endingSteps.children[1].innerHTML = 'Quando concluir a coleta, clique em <strong>Process</strong>. Esse botão finaliza, verifica e salva a calibração.';
+          endingSteps.children[2].innerHTML = 'Confira os resultados e, se necessário, abra o <strong>Error report</strong> para visualizar os <a href="#ams-plots-diagnosticos">plots diagnósticos</a>.';
+        }
+      }
+
+      // 09 — Troubleshooting: Start no longer requires Pupil setup → Accept.
+      const troubleshootingSection = doc.querySelector('#problemas');
+      if (troubleshootingSection) {
+        const startHelp = Array.from(troubleshootingSection.querySelectorAll('details')).find(d =>
+          /bot[aã]o Start da calibra[cç][aã]o est[aá] desabilitado/i.test(d.querySelector('summary')?.textContent || '')
+        );
+        const helpParagraph = startHelp?.querySelector('.details-body p');
+        if (helpParagraph) helpParagraph.innerHTML = 'Verifique a referência da cabeça usando <strong>Head pose</strong> e aguarde a confirmação. <strong>Pupil setup</strong> é opcional e não é pré-requisito para o botão Start.';
       }
 
       // 07 — Processamento: explain the raw-file removal option in step 04.
@@ -162,6 +286,25 @@
       // 08 — Dados: provide an example of files kept after raw-file cleanup.
       const filesSection = doc.querySelector('#arquivos');
       if (filesSection) {
+        // Use only the postprocessed POV video name in the output guide.
+        const fileTree = filesSection.querySelector('.file-tree');
+        if (fileTree) {
+          // Preserve existing markup for highlighted folder names, edit only file lines.
+          fileTree.innerHTML = fileTree.innerHTML
+            .replace(/^.*pov_processed\.avi[^\n]*(?:\n|$)/gm, '')
+            .replace(/pov\.avi/g, 'pov_gaze.avi');
+        }
+        for (const card of Array.from(filesSection.querySelectorAll('.grid-2 .card'))) {
+          const name = (card.querySelector('h4 code')?.textContent || '').trim().toLowerCase();
+          if (name === 'pov_processed.avi') {
+            card.remove();
+          } else if (name === 'pov.avi') {
+            card.querySelector('h4 code').textContent = 'pov_gaze.avi';
+            const description = card.querySelector('p');
+            if (description) description.textContent = 'Vídeo de perspectiva (POV) com projeção do olhar, gerado após o processamento quando essa opção está disponível.';
+          }
+        }
+
         const dataCard = Array.from(filesSection.querySelectorAll('.grid-2 .card')).find(card =>
           (card.querySelector('h4 code')?.textContent || '').trim().toLowerCase() === 'data.csv'
         );
@@ -220,6 +363,143 @@
               </div>`;
             previous.insertAdjacentElement('afterend', guide);
           }
+        }
+      }
+
+      // 03 — Preferences: reflect the controls displayed in the current interface.
+      const preferencesSection = doc.querySelector('#preferencias');
+      if (preferencesSection) {
+        const registeredTitle = Array.from(preferencesSection.querySelectorAll('h3')).find(h =>
+          /^Variáveis registradas$/i.test((h.textContent || '').trim())
+        );
+        const registeredIntro = registeredTitle?.nextElementSibling;
+        if (registeredIntro?.tagName === 'P') {
+          registeredIntro.innerHTML =
+            'Selecione quais medidas e resultados serão disponibilizados pelo AMS Eye Tracker. ' +
+            'Os grupos abaixo seguem a organização exibida na janela de configurações; ' +
+            'a disponibilidade de cada saída depende dos sensores conectados e das funções ativadas.';
+        }
+
+        const registeredGrid = registeredIntro?.nextElementSibling?.classList.contains('grid-3')
+          ? registeredIntro.nextElementSibling
+          : preferencesSection.querySelector('.grid-3');
+        if (registeredGrid) {
+          const cards = Array.from(registeredGrid.children).filter(el => el.classList.contains('card'));
+          const entries = [
+            {
+              title: 'Pupil Data',
+              body: `<ul class="ams-options-list">
+                <li><strong>Pupil size (mm):</strong> diâmetro pupilar em milímetros, quando o sistema dispõe da conversão calibrada.</li>
+                <li><strong>Pupil size (px):</strong> diâmetro pupilar medido diretamente em pixels nas imagens oculares.</li>
+                <li><strong>Eye movement (px):</strong> medidas de movimento ocular em pixels obtidas nas câmeras dos olhos; não equivalem, por si só, ao ponto de olhar no cenário.</li>
+              </ul>`
+            },
+            {
+              title: 'Gaze',
+              body: `<ul class="ams-options-list">
+                <li><strong>Raw:</strong> coordenadas calculadas do olhar, antes da apresentação sobre o vídeo de perspectiva.</li>
+                <li><strong>POV:</strong> geração do vídeo da câmera de perspectiva com projeção do olhar, quando habilitada; pode aumentar o tempo de processamento.</li>
+                <li><strong>Fixation:</strong> indicação de episódios classificados pelo algoritmo como fixações.</li>
+                <li><strong>Saccades:</strong> indicação de movimentos classificados como sacadas; o algoritmo atual não distingue sacadas de microssacadas.</li>
+              </ul>`
+            },
+            {
+              title: 'Head pose',
+              body: `<ul class="ams-options-list">
+                <li><strong>Raw head pose:</strong> dados brutos de movimento/orientação fornecidos pela unidade de medição inercial (IMU).</li>
+                <li><strong>Quaternion head pose:</strong> estimativa de orientação da cabeça expressa em quatérnios.</li>
+                <li><strong>Game rotation vector:</strong> orientação estimada sem referência magnética, sujeita a deriva de direção ao longo do tempo.</li>
+                <li><strong>Rotation vector:</strong> orientação estimada pela fusão de sensores, com referência magnética quando disponível.</li>
+              </ul>
+              <p class="ams-options-note">Essas opções descrevem orientação e movimento estimados pela IMU; não fornecem, isoladamente, a posição tridimensional absoluta da cabeça.</p>`
+            }
+          ];
+          entries.forEach((entry, i) => {
+            if (!cards[i]) return;
+            const h4 = cards[i].querySelector('h4');
+            if (h4) h4.textContent = entry.title;
+            const oldBody = cards[i].querySelector('p');
+            if (oldBody) oldBody.outerHTML = entry.body;
+            else cards[i].insertAdjacentHTML('beforeend', entry.body);
+          });
+
+          // Separate information cards; screenshot uses a Windows automatic language choice.
+          const extraGrid = doc.createElement('div');
+          extraGrid.id = 'ams-lsl-language-boxes';
+          extraGrid.className = 'ams-extras-grid';
+          extraGrid.innerHTML = `
+            <div class="card ams-lsl-card">
+              <h4>Lab Streaming Layer (LSL)</h4>
+              <p><strong>Enable LSL mode</strong> habilita as opções de disponibilização dos dados durante a aquisição, para integração com aplicações compatíveis com LSL (por exemplo, rotinas de análise em MATLAB ou Python).</p>
+              <p>As saídas exibidas no painel são:</p>
+              <ul class="ams-options-list">
+                <li><strong>Pupil (mm):</strong> medidas pupilares em milímetros, quando a conversão estiver disponível em tempo real.</li>
+                <li><strong>Pupil (px):</strong> medidas pupilares em pixels.</li>
+                <li><strong>Eye movement (px):</strong> medidas do movimento ocular em coordenadas de imagem.</li>
+                <li><strong>Gaze (world px):</strong> coordenadas do olhar na imagem da câmera de perspectiva, em pixels, quando existir calibração aplicável.</li>
+                <li><strong>Head pose (IMU):</strong> dados de movimento/orientação fornecidos pelo sensor inercial.</li>
+                <li><strong>World camera preview / World camera recording:</strong> opções de prévia e gravação da câmera de cena associadas ao modo. A disponibilidade e o formato do fluxo de vídeo dependem do suporte implementado.</li>
+                <li><strong>Also save CSV file:</strong> salva uma cópia local em CSV além do uso do LSL; <em>não é, por si, um fluxo LSL</em>.</li>
+              </ul>
+              <p class="ams-options-note">As opções subordinadas ao LSL podem ficar inativas até marcar <strong>Enable LSL mode</strong>. A transmissão de uma variável depende de ela estar sendo efetivamente calculada e habilitada na sessão.</p>
+            </div>
+            <div class="card ams-language-card">
+              <h4>Language</h4>
+              <p>Escolha o idioma da interface do AMS Eye Tracker:</p>
+              <div class="ams-language-choices" aria-label="Idiomas da interface">
+                <span class="ams-language-choice">Auto · Windows</span>
+                <span class="ams-language-choice">English (US)</span>
+                <span class="ams-language-choice">Português (Brasil)</span>
+              </div>
+              <p><strong>Auto</strong> acompanha o idioma de exibição configurado no Windows, quando disponível no software. As demais opções selecionam diretamente inglês ou português brasileiro.</p>
+            </div>`;
+          registeredGrid.insertAdjacentElement('afterend', extraGrid);
+        }
+      }
+
+      // 04 — Remove outdated mandatory confirmation warning.
+      if (pupilSection) {
+        for (const callout of Array.from(pupilSection.querySelectorAll('.callout'))) {
+          if (/fechar a janela pelo/i.test(callout.textContent || '') &&
+              /Confirm/i.test(callout.textContent || '')) {
+            callout.remove();
+          }
+        }
+      }
+
+      // 05 — Button labels in documentation stay white even when screenshot shows disabled buttons.
+      const latestStyle = doc.createElement('style');
+      latestStyle.textContent = `
+        #calibracao .ams-ui-btn.ams-ui-muted { color: #fff; }
+        #preferencias .ams-options-list { padding-left: 1.25rem; margin: .7rem 0 0; line-height: 1.65; }
+        #preferencias .ams-options-list li { margin: .38rem 0; }
+        #preferencias .ams-options-note { font-size: .92rem; line-height: 1.55; color: var(--muted, #666); margin: .8rem 0 0; }
+        #preferencias .ams-extras-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+        #preferencias .ams-extras-grid > .card { margin: 0; min-width: 0; }
+        #preferencias .ams-language-choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+        #preferencias .ams-language-choice { padding: 7px 10px; border: 1px solid var(--line, #d2d2d2); border-radius: 8px; background: var(--paper, #f2f2f2); font-size: .87rem; }
+        #preferencias .ams-extras-grid p { line-height: 1.65; }
+        @media (max-width: 800px) { #preferencias .ams-extras-grid { grid-template-columns: minmax(0,1fr); } }
+      `;
+      doc.head.appendChild(latestStyle);
+
+      // 08 — Hide the legacy gazeTrainData directory/card and indicate additional files.
+      if (filesSection) {
+        for (const card of Array.from(filesSection.querySelectorAll('.grid-2 .card'))) {
+          const label = (card.querySelector('h4 code')?.textContent || '').trim();
+          if (/^gazeTrainData/i.test(label)) card.remove();
+        }
+        const fileTree = filesSection.querySelector('.file-tree');
+        if (fileTree) {
+          const rows = fileTree.innerHTML.split('\n').filter(row => !/gazeTrainData/i.test(row));
+          const imuRow = rows.findIndex(row => /imu_log\.csv/i.test(row));
+          if (imuRow >= 0) {
+            rows[imuRow] = rows[imuRow].replace('└──', '├──');
+            if (!rows.some(row => /└──\s*\.\.\./.test(row))) {
+              rows.splice(imuRow + 1, 0, '│   └── ...');
+            }
+          }
+          fileTree.innerHTML = rows.join('\n');
         }
       }
 
