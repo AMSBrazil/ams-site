@@ -24,7 +24,7 @@ const AMS_TURNSTILE_SITE_KEY = '0x4AAAAAAGW_0duAgHde563Y';
     const trap = document.createElement('div');
     trap.className = 'hp';
     trap.setAttribute('aria-hidden', 'true');
-    trap.innerHTML = '<label>Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>';
+    trap.innerHTML = '<label>Deixe em branco<input name="hp_field" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label>';
     form.prepend(trap);
 
     // Armadilha de tempo: momento em que o formulário apareceu.
