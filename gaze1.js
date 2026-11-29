@@ -1,5 +1,7 @@
 /* Desenha um círculo verde em volta da pupila quando o mouse passa sobre o olho. */
 (() => {
+  // pasta do site, a partir do próprio script (funciona em /, /en/ e ao abrir o arquivo direto)
+  const SITE = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '/';
   const mast = document.querySelector('.mast');
   const svg = mast && mast.querySelector('.gaze');
   if (!svg) return;
@@ -64,6 +66,6 @@
     // Em telas de toque, desenha uma vez depois que a imagem carrega.
     const img = new Image();
     img.onload = () => setTimeout(() => mast.classList.add('gazing'), 900);
-    img.src = matchMedia('(max-width: 900px)').matches ? 'media/eye-sm.webp' : 'media/eye.webp';
+    img.src = SITE + (matchMedia('(max-width: 900px)').matches ? 'media/eye-sm.webp' : 'media/eye.webp');
   }
 })();

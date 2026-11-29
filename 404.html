@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Página não encontrada | AMS</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500&display=swap">
+<style>
+  :root{--lime:#c8f500;--lime-hi:#d8ff2a;--pad:5.2vw}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#fff;
+    font-family:'Lexend',ui-sans-serif,system-ui,sans-serif;
+    background:#000 url('/media/eye.webp') right 50% / cover no-repeat;position:relative;isolation:isolate
+  }
+  body::before{content:"";position:absolute;inset:0;z-index:-1;
+    background:linear-gradient(90deg,#000 0%,#000 30%,rgba(0,0,0,.8) 45%,rgba(0,0,0,.25) 62%,rgba(0,0,0,.15) 100%)}
+  a{color:inherit;text-decoration:none}
+  header{display:flex;align-items:center;justify-content:space-between;padding:22px 4vw}
+  .signature{display:inline-flex;align-items:center;gap:14px}
+  .signature img{width:clamp(44px,4.6vw,72px);height:auto;display:block}
+  .signature span{border-left:2px solid #fff;padding-left:14px;font-size:clamp(13px,1.4vw,22px);line-height:1.15;font-weight:500}
+  .langs button{background:none;border:0;color:#fff;font:500 clamp(14px,1.3vw,18px) 'Lexend',sans-serif;cursor:pointer;padding:4px}
+  .langs button[aria-pressed=true]{color:var(--lime)}
+  main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad) 8vh}
+  h1{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(110px,22vw,320px);line-height:.85;letter-spacing:-.03em;margin:0}
+  h1 i{display:inline-block;width:.2em;height:.2em;background:var(--lime);margin-left:.04em}
+  h2{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(30px,3.6vw,56px);letter-spacing:-.02em;margin:clamp(12px,2vh,24px) 0 0}
+  p{font-size:clamp(16px,1.4vw,21px);line-height:1.5;color:#e4e2db;max-width:44ch;margin:12px 0 0}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(22px,4vh,40px)}
+  .btn{display:inline-flex;align-items:center;border-radius:999px;padding:10px 20px;font-size:15px;font-weight:500;border:1.5px solid transparent;transition:transform .15s,background .15s,color .15s}
+  .btn:hover{transform:translateY(-1px)}
+  .primary{background:var(--lime);color:#111}
+  .primary:hover{background:var(--lime-hi)}
+  .ghost{border-color:#fff;color:#fff}
+  .ghost:hover{background:#fff;color:#111}
+  footer{padding:18px var(--pad);font-size:13px;color:#9a9a92}
+  @media (max-width:700px){
+    body{background-size:auto 46svh;background-position:80% 0}
+    body::before{background:linear-gradient(180deg,rgba(0,0,0,.65) 0,transparent 90px,transparent 30svh,#000 46svh)}
+    header{padding:14px 5vw}
+    main{justify-content:flex-end;padding-bottom:5vh}
+    .btn{font-size:14px;padding:9px 17px}
+  }
+</style>
+</head>
+<body>
+<header>
+  <a class="signature" href="/" aria-label="AMS"><img src="/media/logo.png" alt="AMS"><span>Adaptive Motion<br>Solutions</span></a>
+  <div class="langs"><button id="btnPT" aria-pressed="true">PT</button> / <button id="btnEN" aria-pressed="false">EN</button></div>
+</header>
+<main>
+  <h1>404<i aria-hidden="true"></i></h1>
+  <h2 data-t="title">Página não encontrada</h2>
+  <p data-t="text">O endereço que você procurou não existe ou mudou de lugar. Escolha um caminho abaixo para continuar.</p>
+  <div class="actions">
+    <a class="btn primary" href="/" data-t="home">Voltar ao início</a>
+    <a class="btn ghost" href="/install/" data-t="install">Guia de instalação</a>
+    <a class="btn ghost" href="/#contact" data-t="contact">Contato</a>
+  </div>
+</main>
+<footer>© <span id="y"></span> Adaptive Motion Solutions (AMS) · <a href="/privacidade/" data-t="privacy" style="color:inherit">Privacidade</a></footer>
+<script>
+(function(){
+  var t={pt:{title:'Página não encontrada',text:'O endereço que você procurou não existe ou mudou de lugar. Escolha um caminho abaixo para continuar.',home:'Voltar ao início',install:'Guia de instalação',contact:'Contato',privacy:'Privacidade',doc:'Página não encontrada | AMS'},
+         en:{title:'Page not found',text:'The address you were looking for does not exist or has moved. Choose a path below to continue.',home:'Back to home',install:'Installation guide',contact:'Contact',privacy:'Privacy',doc:'Page not found | AMS'}};
+  function apply(l){
+    var d=t[l];document.documentElement.lang=l==='en'?'en':'pt-BR';document.title=d.doc;
+    document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=d[e.getAttribute('data-t')];});
+    document.getElementById('btnPT').setAttribute('aria-pressed',l==='pt');document.getElementById('btnEN').setAttribute('aria-pressed',l==='en');
+    try{localStorage.setItem('ams_lang',l);}catch(e){}
+  }
+  var saved=null;try{saved=localStorage.getItem('ams_lang');}catch(e){}
+  apply(saved==='en'||saved==='pt'?saved:((navigator.language||'').toLowerCase().indexOf('pt')===0?'pt':'en'));
+  document.getElementById('btnPT').onclick=function(){apply('pt');};
+  document.getElementById('btnEN').onclick=function(){apply('en');};
+  document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
+<script src="/analytics1.js" defer></script>
+<script src="/consent1.js" defer></script>
+</body>
+</html>

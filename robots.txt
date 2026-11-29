@@ -1,0 +1,19 @@
+# Adaptive Motion Solutions — www.amsbrazil.com
+# Buscadores e assistentes de IA podem ler todo o site, exceto a API dos formulários.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Busca e respostas de IA (permitidos explicitamente)
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.amsbrazil.com/sitemap.xml

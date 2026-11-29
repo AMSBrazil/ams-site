@@ -1,4 +1,6 @@
 (() => {
+  // pasta do site, a partir do próprio script (funciona em /, /en/ e ao abrir o arquivo direto)
+  const SITE = (document.currentScript && document.currentScript.src) ? new URL('.', document.currentScript.src).href : '/';
   const gallery = document.querySelector('.gallery');
   const photo = document.querySelector('#slide');
   const motion = document.querySelector('#motion');
@@ -11,7 +13,7 @@
   function paint() {
     const english = document.documentElement.lang === 'en';
     const item = slides[index];
-    photo.src = 'media/' + item[0] + '.webp';
+    photo.src = SITE + 'media/' + item[0] + '.webp';
     photo.alt = item[english ? 2 : 1];
     motion.textContent = paused ? (english ? 'Resume' : 'Retomar') : (english ? 'Pause' : 'Pausar');
     document.querySelector('#prev').ariaLabel = english ? 'Previous image' : 'Imagem anterior';
@@ -36,7 +38,7 @@
   document.addEventListener('visibilitychange',schedule);
   new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   const badge = document.querySelector('#badge');
-  function animateLogo() { if (!reduced.matches) badge.src = 'media/logo-once.webp?play=' + Date.now(); }
+  function animateLogo() { if (!reduced.matches) badge.src = SITE + 'media/logo-once.webp?play=' + Date.now(); }
   badge.parentElement.onmouseenter = animateLogo;
   animateLogo(); paint(); schedule();
 })();
