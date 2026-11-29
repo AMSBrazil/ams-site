@@ -1,0 +1,22 @@
+# Configuração do Worker de formulários (usar com: npx wrangler deploy)
+# Os secrets NÃO ficam aqui. Defina com:
+#   npx wrangler secret put TURNSTILE_SECRET
+#   npx wrangler secret put CONTACT_ENDPOINT
+#   npx wrangler secret put SHEET_ENDPOINT
+name = "ams-forms"
+main = "worker.mjs"
+compatibility_date = "2026-11-01"
+
+# O domínio precisa estar com DNS na Cloudflare (nuvem laranja/proxy ativo).
+routes = [
+  { pattern = "www.amsbrazil.com/api/forms/*", zone_name = "amsbrazil.com" },
+  { pattern = "amsbrazil.com/api/forms/*", zone_name = "amsbrazil.com" }
+]
+
+# Limite: no máximo 5 envios por minuto por IP e formulário.
+[[ratelimits]]
+name = "FORM_LIMITER"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 5
+  period = 60
