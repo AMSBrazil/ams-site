@@ -507,6 +507,35 @@
       const marker = doc.createComment(' AMS manual patched: World Cam presets + recording guidance + Recording output removal + calibration artwork + AprilTag icon + CSV fixation/saccade documentation + raw-file cleanup explanation + retained-file list ');
       doc.documentElement.insertBefore(marker, doc.documentElement.firstChild);
 
+      // Data da atualização do manual e marca atual no topo.
+      for (const chip of Array.from(doc.querySelectorAll('.meta-chip'))) {
+        if (/Atualiza/i.test(chip.textContent)) chip.textContent = 'Atualização: 29 de novembro de 2026';
+      }
+      const brand = doc.querySelector('.topbar .brand');
+      if (brand) {
+        const img = brand.querySelector('.brand-mark img');
+        if (img) img.src = 'media/logo.png';
+        if (!brand.querySelector('.brand-text')) {
+          const t = doc.createElement('span');
+          t.className = 'brand-text';
+          t.innerHTML = '<span class="brand-name">AMS | Eye Tracker</span><span class="brand-sub">Manual</span>';
+          brand.appendChild(t);
+        }
+      }
+
+      // Identidade visual atual do site (docs-theme.css), favicon e aviso de cookies/Analytics.
+      doc.documentElement.classList.add('ams-doc', 'ams-manual');
+      [['preconnect', 'https://fonts.googleapis.com'],
+       ['stylesheet', 'https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500;600&display=swap'],
+       ['stylesheet', 'docs-theme.css?v=6'],
+       ['icon', 'favicon.ico'],
+       ['apple-touch-icon', 'apple-touch-icon.png']].forEach(([rel, href]) => {
+        const l = doc.createElement('link'); l.rel = rel; l.href = href; doc.head.appendChild(l);
+      });
+      ['analytics1.js', 'consent1.js'].forEach(src => {
+        const sc = doc.createElement('script'); sc.src = src; sc.defer = true; doc.head.appendChild(sc);
+      });
+
       document.open();
       document.write('<!doctype html>\n' + doc.documentElement.outerHTML);
       document.close();
