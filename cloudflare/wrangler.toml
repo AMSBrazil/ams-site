@@ -7,6 +7,10 @@ name = "ams-forms"
 main = "worker.mjs"
 compatibility_date = "2026-11-01"
 
+# Logs do Worker no painel (Workers & Pages → ams-forms → Logs)
+[observability]
+enabled = true
+
 # O domínio precisa estar com DNS na Cloudflare (nuvem laranja/proxy ativo).
 routes = [
   { pattern = "www.amsbrazil.com/api/forms/*", zone_name = "amsbrazil.com" },

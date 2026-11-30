@@ -1,0 +1,54 @@
+Formulários AMS — proteção anti-bot (passo a passo)
+====================================================
+
+POR QUE CHEGA TANTO PEDIDO FALSO HOJE
+O site atual (v1) envia os formulários direto para o Formspree e para o Google Apps Script.
+Esses endereços ficam visíveis no código da página, então os robôs postam neles sem nem abrir o site.
+Nenhum captcha na página resolve isso enquanto esses endereços continuarem ativos.
+
+COMO FICA COM A v2
+Navegador -> /api/forms/* (Worker na Cloudflare) -> Formspree / Apps Script (endereços secretos)
+O Worker só encaminha quando passa por todas as camadas:
+  1. Cloudflare Turnstile (o "captcha" da Cloudflare; invisível para quase todas as pessoas)
+  2. Armadilha de tempo (envio em menos de 3 s após abrir a página = robô)
+  3. Campos-isca escondidos ("website" e "_gotcha")
+  4. Filtro de spam (excesso de links, links no nome, HTML/BBCode)
+  5. Limite de 5 envios por minuto por IP (opcional, via wrangler.toml)
+  6. Checagem de origem, e-mail válido e tamanho máximo dos campos
+Robôs barrados nas camadas 2–4 recebem um "OK" falso, para não aprenderem a contornar.
+
+PASSO A PASSO
+1. DOMÍNIO NA CLOUDFLARE
+   O DNS de amsbrazil.com precisa estar na Cloudflare, com proxy ativo (nuvem laranja)
+   no registro do www. O site continua hospedado no GitHub Pages; só o DNS passa pela Cloudflare.
+
+2. TURNSTILE (painel Cloudflare > Turnstile > Add widget)
+   - Hostnames: amsbrazil.com e www.amsbrazil.com
+   - Widget mode: Managed
+   - Copie a SITE KEY (pública) e cole em forms1.js, na linha:
+       const AMS_TURNSTILE_SITE_KEY = 'COLE_AQUI';
+   - Guarde a SECRET KEY para o passo 4 (nunca coloque no site).
+
+3. NOVOS DESTINOS (importante!)
+   Os endereços antigos já são conhecidos pelos robôs.
+   - Crie um formulário NOVO no Formspree e ative o filtro de spam dele.
+   - Faça uma NOVA implantação do Apps Script (nova URL).
+   Depois de testar a v2, DESATIVE o formulário antigo do Formspree e a implantação antiga do Apps Script.
+
+4. PUBLICAR O WORKER (na pasta cloudflare/)
+     npx wrangler login
+     npx wrangler secret put TURNSTILE_SECRET     (secret key do passo 2)
+     npx wrangler secret put CONTACT_ENDPOINT     (URL nova do Formspree)
+     npx wrangler secret put SHEET_ENDPOINT       (URL nova do Apps Script)
+     npx wrangler deploy
+   O wrangler.toml já associa o Worker à rota /api/forms/* do domínio.
+   Alternativa sem terminal: painel Cloudflare > Workers > Create, colar worker.mjs,
+   cadastrar os 3 secrets em Settings > Variables e criar a rota em Settings > Triggers.
+
+5. TESTAR
+   Publique a v2, envie um contato e um pedido de product sheet com seu próprio e-mail
+   e confirme que chegaram. O Worker responde 204 quando o destino aceitou o envio
+   (isso confirma o aceite, não a entrega do e-mail).
+
+Enquanto a site key estiver vazia, a página funciona em modo prévia: o formulário não envia
+e mostra o e-mail de contato.

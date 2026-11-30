@@ -424,3 +424,7 @@ footer{background:#000;color:#9a9a92;font-size:13px;padding:28px 0}
 .footLinks a,.cookiePrefs{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .cookiePrefs{background:none;border:0;padding:0;font:inherit;cursor:pointer}
 .footLinks a:hover,.cookiePrefs:hover{color:var(--lime)}
+
+/* aplicações: linha de exemplos */
+.app .appEx{margin-top:12px;font-size:15px;line-height:1.5;color:#6b675e;font-style:italic;max-width:42ch}
+.app .appEx strong{font-style:normal;font-weight:500;color:var(--ink)}
