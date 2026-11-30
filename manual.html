@@ -433,7 +433,7 @@
               <p><strong>Enable LSL mode</strong> habilita as opções de disponibilização dos dados durante a aquisição, para integração com aplicações compatíveis com LSL (por exemplo, rotinas de análise em MATLAB ou Python).</p>
               <p>As saídas exibidas no painel são:</p>
               <ul class="ams-options-list">
-                <li><strong>Pupil (mm):</strong> medidas pupilares em milímetros, quando a conversão estiver disponível em tempo real.</li>
+                <li><strong>Pupil (mm):</strong> medidas pupilares em milímetros.</li>
                 <li><strong>Pupil (px):</strong> medidas pupilares em pixels.</li>
                 <li><strong>Eye movement (px):</strong> medidas do movimento ocular em coordenadas de imagem.</li>
                 <li><strong>Gaze (world px):</strong> coordenadas do olhar na imagem da câmera de perspectiva, em pixels, quando existir calibração aplicável.</li>
@@ -523,11 +523,29 @@
         }
       }
 
+      // Box: dados ao vivo via LSL (fim da seção Gravação).
+      const recSection = doc.querySelector('#gravacao');
+      if (recSection && !recSection.querySelector('.ams-lsl-box')) {
+        const box = doc.createElement('div');
+        box.className = 'ams-lsl-box';
+        box.id = 'lsl';
+        box.innerHTML = `
+          <h3>Dados ao vivo via LSL</h3>
+          <p>O <strong>Lab Streaming Layer (LSL)</strong> é o padrão usado em pesquisa para transmitir dados ao vivo entre programas e computadores da mesma rede. Com o modo LSL ativado, o AMS Eye Tracker publica os dados durante a gravação, e qualquer programa compatível (Python, MATLAB, PsychoPy, LabRecorder, entre outros) pode recebê-los e sincronizá-los com outros sinais, como EEG e estímulos.</p>
+          <ol>
+            <li>Em <strong>Preferences</strong>, ative o <strong>modo LSL</strong> e escolha as variáveis a enviar: pupila (mm ou px), movimento ocular, olhar e pose da cabeça.</li>
+            <li>Clique em <strong>Record</strong>. Os dados ficam disponíveis apenas enquanto a gravação estiver em andamento.</li>
+            <li>No seu programa, procure os streams pelo nome: <code class="notranslate">AMS_Pupil_LEFT</code>, <code class="notranslate">AMS_Pupil_RIGHT</code>, <code class="notranslate">AMS_Gaze</code> e <code class="notranslate">AMS_HeadPose</code>.</li>
+          </ol>
+          <p class="ams-lsl-more">Códigos de exemplo em Python e MATLAB estão disponíveis no <a href="eyetracker/install/#proximas-atualizacoes">Guia de instalação</a>.</p>`;
+        recSection.appendChild(box);
+      }
+
       // Identidade visual atual do site (docs-theme.css), favicon e aviso de cookies/Analytics.
       doc.documentElement.classList.add('ams-doc', 'ams-manual');
       [['preconnect', 'https://fonts.googleapis.com'],
        ['stylesheet', 'https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500;600&display=swap'],
-       ['stylesheet', 'docs-theme.css?v=6'],
+       ['stylesheet', 'docs-theme.css?v=7'],
        ['icon', 'favicon.ico'],
        ['apple-touch-icon', 'apple-touch-icon.png']].forEach(([rel, href]) => {
         const l = doc.createElement('link'); l.rel = rel; l.href = href; doc.head.appendChild(l);

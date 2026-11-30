@@ -818,7 +818,7 @@ html[lang="pt-BR"] .download-btn-install:focus-visible{
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="../../docs-theme.css?v=6">
+<link rel="stylesheet" href="../../docs-theme.css?v=7">
 </head>
 <body>
 <header class="topbar">
@@ -1179,6 +1179,9 @@ Esta seção reúne atualizações incorporadas ao Eye Tracker e recursos planej
 <div>
 <h3 data-i18n="roadmap_v12_feat1_title">Acesso aos dados em tempo real via LSL</h3>
 <p data-i18n="roadmap_v12_feat1_desc">Acesso em tempo real aos dados gerados pelo AMS Eye Tracker via Lab Streaming Layer (LSL), possibilitando a integração com códigos e aplicações personalizados em MATLAB, Python e outras linguagens para análises, visualizações e novas funcionalidades.</p>
+<p class="lsl-examples" data-i18n="roadmap_v12_lsl_examples">Deixamos dois códigos de exemplo, em Python e em MATLAB, que encontram os dados do AMS Eye Tracker automaticamente, mostram um gráfico ao vivo de cada variável, contam os quadros perdidos e podem gravar tudo em CSV. Use-os como ponto de partida para os seus próprios programas.</p>
+<div class="lsl-downloads"><a class="lsl-dl" href="lsl/receptor_lsl_v4.py" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg><span>Python</span><small>receptor_lsl_v4.py</small></a><a class="lsl-dl" href="lsl/receptor_lsl_ams_v3.m" download><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12"></path><path d="m7 10 5 5 5-5"></path><path d="M5 20h14"></path></svg><span>MATLAB</span><small>receptor_lsl_ams_v3.m</small></a></div>
+<p class="lsl-req" data-i18n-html="roadmap_v12_lsl_req"><strong>Python:</strong> <code>pip install pylsl PySide6</code>. <strong>MATLAB:</strong> <a href="https://github.com/labstreaminglayer/liblsl-Matlab" target="_blank" rel="noopener">liblsl-Matlab</a> ou o Python instalado no computador (via <code>pyenv</code>). Com o AMS gravando em modo LSL, basta executar o código.</p>
 </div>
 </div>
 <div class="feature-card">
@@ -1271,6 +1274,8 @@ Esta seção reúne atualizações incorporadas ao Eye Tracker e recursos planej
   Object.assign(dict.en, {"roadmap_hw_feat2_title": "Higher head pose sampling rate", "roadmap_hw_feat2_desc": "Scheduled increase in the sampling rate of the head-orientation sensors (head pose / IMU), recording rotation, accelerometer, gyroscope and magnetometer data with higher temporal resolution. The new rates will be announced once testing is complete."});
   Object.assign(dict.pt, {"footer_privacy": "Privacidade", "footer_cookies": "Preferências de cookies"});
   Object.assign(dict.en, {"footer_privacy": "Privacy", "footer_cookies": "Cookie preferences"});
+  Object.assign(dict.pt, {"roadmap_v12_lsl_examples": "Deixamos dois códigos de exemplo, em Python e em MATLAB, que encontram os dados do AMS Eye Tracker automaticamente, mostram um gráfico ao vivo de cada variável, contam os quadros perdidos e podem gravar tudo em CSV. Use-os como ponto de partida para os seus próprios programas.", "roadmap_v12_lsl_req": "<strong>Python:</strong> <code>pip install pylsl PySide6</code>. <strong>MATLAB:</strong> <a href=\"https://github.com/labstreaminglayer/liblsl-Matlab\" target=\"_blank\" rel=\"noopener\">liblsl-Matlab</a> ou o Python instalado no computador (via <code>pyenv</code>). Com o AMS gravando em modo LSL, basta executar o código."});
+  Object.assign(dict.en, {"roadmap_v12_lsl_examples": "We provide two example programs, in Python and MATLAB, that find the AMS Eye Tracker data automatically, show a live plot of each variable, count lost frames and can record everything to CSV. Use them as a starting point for your own programs.", "roadmap_v12_lsl_req": "<strong>Python:</strong> <code>pip install pylsl PySide6</code>. <strong>MATLAB:</strong> <a href=\"https://github.com/labstreaminglayer/liblsl-Matlab\" target=\"_blank\" rel=\"noopener\">liblsl-Matlab</a> or the Python installed on the computer (via <code>pyenv</code>). With the AMS recording in LSL mode, just run the code."});
   function setHtml(el, value){ el.innerHTML = value; }
   function setText(el, value){ el.textContent = value; }
   function applyLang(lang){
@@ -1314,6 +1319,18 @@ Esta seção reúne atualizações incorporadas ao Eye Tracker e recursos planej
   if(btnPT) btnPT.addEventListener('click',()=>applyLang('pt'));
   if(btnEN) btnEN.addEventListener('click',()=>applyLang('en'));
   applyLang(detectLang());
+})();
+</script>
+<script>
+/* Botão "Instalador": usa www.amsbrazil.com/ams-install.exe quando o Worker de downloads estiver ativo
+   (testa o endereço; se não responder, mantém o link atual do GitHub). */
+(function(){
+  var btn = document.querySelector('.download-btn-install');
+  if (!btn || !/^https?:$/.test(location.protocol)) return;
+  fetch('/ams-install.exe', {method: 'HEAD', cache: 'no-store'}).then(function(r){
+    var type = (r.headers.get('content-type') || '').toLowerCase();
+    if (r.ok && type.indexOf('text/html') === -1) btn.href = '/ams-install.exe';
+  }).catch(function(){});
 })();
 </script>
 </body>

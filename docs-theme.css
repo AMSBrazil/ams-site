@@ -131,3 +131,26 @@ html.ams-manual body{background:linear-gradient(135deg,#f4f4f4 0%,#e7e7e7 100%) 
 .ams-manual .brand-name{color:#fff;font-weight:500;font-size:16px}
 .ams-manual .brand-sub{color:#a9a69c;font-size:12px;margin-top:3px}
 @media (max-width:760px){.ams-manual .brand-text{display:none}}
+
+/* ===== LSL: códigos de exemplo para baixar (guia) ===== */
+.ams-install .lsl-examples{margin:10px 0 0!important}
+.ams-install .lsl-downloads{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ams-install .lsl-dl{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;
+  background:var(--ams-ink);color:#fff;text-decoration:none;font-weight:500;font-size:14px;line-height:1.1;transition:transform .15s,background .15s}
+.ams-install .lsl-dl:hover{transform:translateY(-1px);background:#222}
+.ams-install .lsl-dl svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--ams-lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ams-install .lsl-dl small{font-size:11px;font-weight:400;color:#a9a69c;font-family:ui-monospace,Consolas,monospace}
+.ams-install .lsl-req{margin:10px 0 0!important;font-size:13px!important;color:#6b675e!important}
+.ams-install .lsl-req a{text-decoration:underline;text-decoration-color:var(--ams-lime)}
+@media print{.ams-install .lsl-downloads{display:none}}
+
+/* ===== Manual: box "Dados ao vivo via LSL" (preto e verde) ===== */
+.ams-manual .ams-lsl-box{margin:1.8rem 0 .6rem;background:#0d0d0b;color:#ecebe4;border-left:5px solid var(--ams-lime);border-radius:14px;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.16)}
+.ams-manual .ams-lsl-box h3{margin:0 0 .6rem;color:var(--ams-lime);font-weight:500;font-size:1.3rem}
+.ams-manual .ams-lsl-box p,.ams-manual .ams-lsl-box li{color:#ecebe4;line-height:1.6}
+.ams-manual .ams-lsl-box strong{color:#fff}
+.ams-manual .ams-lsl-box ol{margin:.8rem 0;padding-left:1.3rem}
+.ams-manual .ams-lsl-box li{margin:.35rem 0}
+.ams-manual .ams-lsl-box code{background:#1f1f1c;color:var(--ams-lime);border:1px solid #2c2c2a}
+.ams-manual .ams-lsl-box a{color:var(--ams-lime);text-decoration:underline;text-underline-offset:3px}
+.ams-manual .ams-lsl-more{margin:.4rem 0 0;font-size:.95rem}
