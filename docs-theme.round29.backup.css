@@ -1,0 +1,172 @@
+/* ==========================================================================
+   AMS — tema das páginas de documentação (guia de instalação e manual)
+   Mesma identidade do site: preto, verde-limão e creme; Anton nos títulos, Lexend no texto.
+   Só muda a aparência: cada página recebe a classe ams-install ou ams-manual no <html>.
+   ========================================================================== */
+html.ams-doc{--ams-lime:#c8f500;--ams-lime-hi:#d8ff2a;--ams-cream:#fbf6ec;--ams-ink:#0d0d0b;--ams-body:#3b3933;--ams-line:#dcd6c8}
+html.ams-doc body{font-family:'Lexend',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif}
+
+/* ================= GUIA DE INSTALAÇÃO ================= */
+html.ams-install{--bg:#fbf6ec;--ink:#0d0d0b;--muted:#3b3933;--line:#dcd6c8;--card:#fff;--accent:#0d0d0b;--accent2:#0d0d0b}
+html.ams-install body{background:var(--ams-cream);color:var(--ams-ink)}
+.ams-install .doc-section p a,.ams-install .doc-section li a{text-decoration:underline;text-decoration-color:var(--ams-lime);text-underline-offset:3px}
+.ams-install .nav-card a,.ams-install .side a{text-decoration:none}
+
+/* barra superior preta */
+.ams-install .topbar{background:#000;border-bottom:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+.ams-install .brand-logo{filter:none}
+.ams-install .brand-name{color:#fff;font-weight:500;letter-spacing:0}
+.ams-install .brand-sub{color:#a9a69c}
+.ams-install .langBtn{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;box-shadow:none;border-radius:999px;font-weight:500}
+.ams-install .langBtn:hover{border-color:#fff;background:transparent}
+.ams-install .langBtn[aria-pressed="true"]{background:var(--ams-lime);border-color:var(--ams-lime);color:#111;box-shadow:none}
+.ams-install .langLabel{font-weight:500}
+.ams-install .small-btn{background:transparent;border:1.5px solid #fff;color:#fff;box-shadow:none;border-radius:999px;font-weight:500}
+.ams-install .small-btn:hover{background:#fff;color:#111}
+
+/* topo preto, como o hero do site */
+.ams-install .hero{background:#000;color:#fff;padding:clamp(40px,6vw,84px) 0 clamp(36px,5vw,64px)}
+.ams-install .kicker{background:var(--ams-lime);color:#111;border:0;border-radius:999px;font-weight:500}
+.ams-install h1{font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-weight:400;font-size:clamp(52px,7vw,108px);line-height:.95;letter-spacing:-.03em;color:#fff;margin-bottom:18px}
+
+.ams-install .lead{color:#d8d6cf}
+.ams-install .nav-card a{background:transparent;border:1px solid rgba(255,255,255,.35);color:#fff;box-shadow:none;border-radius:999px;font-weight:500}
+.ams-install .nav-card a:hover{background:#fff;color:#111}
+.ams-install .hero-card{background:#111;border:1px solid #2c2c2a;box-shadow:none;border-radius:18px}
+.ams-install .big-logo{filter:none}
+.ams-install .meta-chip{background:#1a1a18;border:1px solid #2c2c2a;box-shadow:none;border-radius:14px}
+.ams-install .meta-chip span{color:var(--ams-lime);font-weight:500}
+.ams-install .meta-chip strong{color:#fff;font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.01em}
+.ams-install .download-btn{background:var(--ams-lime)!important;color:#111!important;border-color:var(--ams-lime)!important;box-shadow:none!important;border-radius:999px!important}
+.ams-install .download-btn:hover{background:var(--ams-lime-hi)!important}
+.ams-install .download-btn svg{stroke:#111!important}
+.ams-install .download-label{color:#111!important;font-weight:500!important}
+
+/* índice lateral */
+.ams-install .side{background:#fff;border:1px solid var(--ams-line);box-shadow:none;border-radius:14px}
+.ams-install .side-title{color:var(--ams-ink);font-weight:500}
+.ams-install .side a{font-weight:400;color:#2b2b27;border-left:3px solid transparent;border-radius:6px}
+.ams-install .side a:hover{background:var(--ams-cream);border-left-color:var(--ams-lime);color:var(--ams-ink)}
+
+/* seções */
+.ams-install .doc-section{background:#fff;border:1px solid var(--ams-line);box-shadow:none;border-radius:16px}
+.ams-install .doc-section h2{font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-weight:400;font-size:clamp(32px,3.2vw,46px);line-height:1;letter-spacing:-.025em;color:var(--ams-ink)}
+.ams-install .doc-section h3{font-weight:500;color:var(--ams-ink)}
+.ams-install .doc-section p,.ams-install .doc-section li,.ams-install td{color:var(--ams-body)}
+.ams-install .doc-section strong{color:var(--ams-ink)}
+.ams-install code{background:var(--ams-cream);border-color:var(--ams-line)}
+.ams-install pre code{background:transparent;border:0;color:inherit;padding:0}
+.ams-install pre{background:var(--ams-ink);color:#ecebe4;border-left:4px solid var(--ams-lime);border-radius:12px;box-shadow:none}
+.ams-install .notice{background:var(--ams-cream);border:1px solid var(--ams-line);border-left:4px solid var(--ams-lime);border-radius:12px}
+.ams-install .notice::before{background:var(--ams-ink);color:var(--ams-lime)}
+.ams-install .table-wrap{background:#fff;border-color:var(--ams-line);border-radius:12px}
+.ams-install th{background:var(--ams-ink);color:#fff;font-weight:500}
+
+/* cards de funcionalidades e versões */
+.ams-install .feature-card{background:#fff;border:1px solid var(--ams-line);box-shadow:none;border-radius:14px}
+.ams-install .feature-card h3{font-weight:500;color:var(--ams-ink)}
+.ams-install .feature-icon{background:var(--ams-ink);color:var(--ams-lime);border:0;border-radius:12px}
+.ams-install .performance-highlight{border-color:var(--ams-lime);box-shadow:inset 4px 0 0 var(--ams-lime)}
+.ams-install .version-badge{background:var(--ams-ink);color:#fff;border:0;border-radius:999px;font-weight:500}
+.ams-install .version-badge.current-version{background:var(--ams-ink);border:1px solid var(--ams-lime);box-shadow:none}
+.ams-install .version-badge.current-version::before{background:var(--ams-lime);box-shadow:0 0 0 4px rgba(200,245,0,.18)}
+.ams-install .current-version-label{background:var(--ams-lime);color:#111;border:0}
+.ams-install .official-release{background:var(--ams-cream);border:1px solid var(--ams-line)}
+
+/* rodapé preto */
+.ams-install .footer{background:#000;color:#9a9a92;border-top:0}
+
+@media print{
+  .ams-install .hero{background:#fff;color:#111}
+  .ams-install h1,.ams-install .lead{color:#111}
+  .ams-install .hero-card,.ams-install .meta-chip{background:#fff;border-color:#ccc}
+  .ams-install .meta-chip strong{color:#111}
+  .ams-install .footer{background:#fff;color:#555}
+}
+
+/* ================= MANUAL ================= */
+html.ams-manual{
+  --ink:#0d0d0b;--muted:#4a473f;--paper:#fbf6ec;--surface:#fff;--surface-2:#f3eee2;
+  --navy:#0d0d0b;--navy-2:#1c1c1a;--teal:#0d0d0b;--teal-dark:#0d0d0b;--aqua:#c8f500;--line:#dcd6c8
+}
+html.ams-manual body{background:var(--ams-cream);color:var(--ams-ink)}
+.ams-manual a{color:var(--ams-ink);text-decoration-color:var(--ams-lime);text-underline-offset:3px}
+.ams-manual .topbar{background:#000;border-bottom:0;backdrop-filter:none}
+.ams-manual .lang-button.active,.ams-manual .lang-button:hover{background:var(--ams-lime);color:#111}
+.ams-manual .search:focus{border-color:var(--ams-lime);box-shadow:0 0 0 3px rgba(200,245,0,.25)}
+.ams-manual .hero{background:#000}
+.ams-manual .hero h1,.ams-manual h2{font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:-.03em}
+.ams-manual .hero h1{line-height:.95}
+
+.ams-manual h3,.ams-manual h4{font-weight:500}
+.ams-manual .sidebar{background:#fff;border-right:1px solid var(--ams-line)}
+.ams-manual .nav-list a:hover{background:var(--ams-cream)}
+.ams-manual .nav-list a.active{background:var(--ams-ink);color:#fff}
+.ams-manual .nav-list a.active span:first-child{color:var(--ams-lime)}
+.ams-manual .section-kicker .num,.ams-manual .card-number{background:var(--ams-ink);color:var(--ams-lime)}
+.ams-manual .card{box-shadow:none;border-radius:14px}
+.ams-manual code{background:var(--ams-cream);color:var(--ams-ink)}
+.ams-manual .callout{border-radius:12px}
+.ams-manual .callout.info{border-left-color:var(--ams-lime);background:var(--ams-cream)}
+.ams-manual .callout.info::before{background:var(--ams-ink);color:var(--ams-lime)}
+
+/* ponto verde dos títulos: preso à última palavra (espaço não separável), nunca cai sozinho na linha de baixo */
+.ams-install h1::after,.ams-install .doc-section h2::after,.ams-manual .hero h1::after,.ams-manual h2::after{
+  content:"\00a0";display:inline;margin:0;
+  background:linear-gradient(var(--ams-lime),var(--ams-lime)) no-repeat;
+  background-size:.2em .2em;background-position:12% 76%
+}
+
+/* ===== ajustes 29/11: fundo cinza (tom antigo), recall branco, rótulo do instalador preto ===== */
+html.ams-install{--ams-cream:#f5f5f5;--ams-line:#e1e1e1;--line:#e1e1e1}
+html.ams-install body{background:radial-gradient(1100px 540px at 76% 2%,rgba(80,80,80,.10),transparent 56%),radial-gradient(900px 520px at 4% 45%,rgba(20,20,20,.06),transparent 58%),#f5f5f5}
+html.ams-install .recall-banner p,html.ams-install .recall-banner strong{color:#fff}
+html.ams-install .meta-chip-version .download-btn .download-label,html.ams-install .download-btn .download-label{color:#111!important}
+
+html.ams-manual{--ams-cream:#f2f2f2;--ams-line:#d2d2d2;--paper:#f2f2f2;--surface-2:#e8e8e8;--line:#d2d2d2}
+html.ams-manual body{background:linear-gradient(135deg,#f4f4f4 0%,#e7e7e7 100%) fixed}
+.ams-manual .brand-mark{width:44px;height:44px;border:0;background:transparent;box-shadow:none;border-radius:50%}
+.ams-manual .brand-mark img{position:static;width:44px;height:44px;display:block}
+.ams-manual .brand-text{display:flex;flex-direction:column;line-height:1.1}
+.ams-manual .brand-name{color:#fff;font-weight:500;font-size:16px}
+.ams-manual .brand-sub{color:#a9a69c;font-size:12px;margin-top:3px}
+@media (max-width:760px){.ams-manual .brand-text{display:none}}
+
+/* ===== LSL: códigos de exemplo para baixar (guia) ===== */
+.ams-install .lsl-examples{margin:10px 0 0!important}
+.ams-install .lsl-downloads{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ams-install .lsl-dl{display:inline-flex;align-items:center;gap:8px;padding:8px 14px 8px 10px;border-radius:999px;
+  background:var(--ams-ink);color:#fff;text-decoration:none;font-weight:500;font-size:14px;line-height:1.1;transition:transform .15s,background .15s}
+.ams-install .lsl-dl:hover{transform:translateY(-1px);background:#222}
+.ams-install .lsl-dl svg{width:18px;height:18px;flex:none;fill:none;stroke:var(--ams-lime);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ams-install .lsl-dl small{font-size:11px;font-weight:400;color:#a9a69c;font-family:ui-monospace,Consolas,monospace}
+.ams-install .lsl-req{margin:10px 0 0!important;font-size:13px!important;color:#6b675e!important}
+.ams-install .lsl-req a{text-decoration:underline;text-decoration-color:var(--ams-lime)}
+@media print{.ams-install .lsl-downloads{display:none}}
+
+/* ===== Manual: box "Dados ao vivo via LSL" (preto e verde) ===== */
+.ams-manual .ams-lsl-box{margin:1.8rem 0 .6rem;background:#0d0d0b;color:#ecebe4;border-left:5px solid var(--ams-lime);border-radius:14px;padding:22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.16)}
+.ams-manual .ams-lsl-box h3{margin:0 0 .6rem;color:var(--ams-lime);font-weight:500;font-size:1.3rem}
+.ams-manual .ams-lsl-box p,.ams-manual .ams-lsl-box li{color:#ecebe4;line-height:1.6}
+.ams-manual .ams-lsl-box strong{color:#fff}
+.ams-manual .ams-lsl-box ol{margin:.8rem 0;padding-left:1.3rem}
+.ams-manual .ams-lsl-box li{margin:.35rem 0}
+.ams-manual .ams-lsl-box code{background:#1f1f1c;color:var(--ams-lime);border:1px solid #2c2c2a}
+.ams-manual .ams-lsl-box a{color:var(--ams-lime);text-decoration:underline;text-underline-offset:3px}
+.ams-manual .ams-lsl-more{margin:.4rem 0 0;font-size:.95rem}
+
+/* Manual: botão para o guia de instalação no topo */
+.ams-manual a.ams-install-chip{background:var(--ams-lime,#d4ff00);color:#111;border-color:var(--ams-lime,#d4ff00);text-decoration:none;font-weight:600}
+.ams-manual a.ams-install-chip:hover{filter:brightness(1.08)}
+
+/* Guia: grupos do roadmap (atual / próxima / anteriores) */
+.ams-install .roadmap-group{margin:44px 0 14px;padding-top:22px;border-top:1px solid rgba(0,0,0,.12);font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(24px,2.2vw,30px);letter-spacing:-.01em}
+.ams-install .roadmap-previous>.version-badge{margin-top:24px}
+.ams-install .roadmap-previous>.version-badge:first-child{margin-top:0}
+/* Manual: barra superior alinhada com o conteúdo (como no guia) */
+@media (min-width:900px){.ams-manual .topbar{padding-left:max(1.2rem,calc((100% - 1460px)/2 + 1.2rem));padding-right:max(1.2rem,calc((100% - 1460px)/2 + 1.2rem))}}
+@media (min-width:900px){
+  .ams-manual .topbar .toolbar{display:contents}
+  .ams-manual .topbar .language-switcher{margin-inline:auto}
+  .ams-manual .topbar .search{flex:0 1 260px;width:260px;max-width:260px}
+}
