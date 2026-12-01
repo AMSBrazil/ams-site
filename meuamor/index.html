@@ -1,137 +1,18 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Bodas de beijinho 💋</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap">
+<html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#f8ebdf"><title>Para a Bia ♡</title>
 <style>
-  :root{--pink:#ff7aa8;--pink-2:#ffd1e1;--cream:#fff6f9;--ink:#4a2338}
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
-  body{
-    font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);overflow:hidden;
-    background:radial-gradient(120% 90% at 50% 0%,#fff 0%,var(--pink-2) 55%,#ffb3cd 100%);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
-    -webkit-tap-highlight-color:transparent;user-select:none;cursor:pointer
-  }
-  .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-  .float{position:absolute;bottom:-40px;font-size:22px;opacity:.85;animation:rise linear forwards}
-  @keyframes rise{to{transform:translate(var(--dx),-115vh) rotate(var(--rot));opacity:0}}
-
-  h1{font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(34px,8vw,72px);margin:0 16px;color:#e2457f;
-     text-shadow:0 3px 0 #fff;opacity:0;transform:translateY(16px);animation:show .9s ease 3.6s forwards}
-  .sub{font-size:clamp(16px,3.6vw,24px);margin:10px 16px 0;opacity:0;animation:show .9s ease 4.3s forwards}
-  .sub b{color:#e2457f}
-  @keyframes show{to{opacity:1;transform:none}}
-
-  .stage{position:relative;width:min(560px,94vw);height:min(300px,58vw);margin-top:18px}
-  .ground{position:absolute;left:8%;right:8%;bottom:6%;height:14%;border-radius:50%;background:rgba(226,69,127,.13)}
-  .peng{position:absolute;bottom:9%;width:34%;max-width:190px}
-  .peng svg{width:100%;height:auto;display:block;overflow:visible}
-  .her{left:-40%;animation:walkInL 2.4s ease-out .3s forwards}
-  .him{right:-40%;animation:walkInR 2.4s ease-out .3s forwards}
-  @keyframes walkInL{to{left:17%}}
-  @keyframes walkInR{to{right:17%}}
-  .waddle{animation:waddle .32s ease-in-out 8 alternate;transform-origin:50% 100%}
-  .him .waddle{animation-delay:.08s}
-  @keyframes waddle{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
-  .lean{transform-origin:50% 100%;animation:leanL 3.2s ease-in-out 2.7s infinite}
-  .him .lean{animation-name:leanR}
-  @keyframes leanL{0%,100%{transform:rotate(0)}35%,60%{transform:rotate(9deg) translateX(6%)}}
-  @keyframes leanR{0%,100%{transform:rotate(0)}35%,60%{transform:rotate(-9deg) translateX(-6%)}}
-  .blink{animation:blink 4s infinite}
-  @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
-  .eye{transform-box:fill-box;transform-origin:center}
-  .kiss{position:absolute;left:50%;top:18%;font-size:clamp(28px,7vw,44px);transform:translate(-50%,0) scale(0);
-        animation:kiss 3.2s ease-in-out 2.7s infinite}
-  @keyframes kiss{0%,30%{transform:translate(-50%,0) scale(0);opacity:0}42%{transform:translate(-50%,-14px) scale(1.15);opacity:1}
-                  62%{transform:translate(-50%,-34px) scale(1);opacity:1}80%,100%{transform:translate(-50%,-60px) scale(.6);opacity:0}}
-
-  .counter{margin-top:18px;font-size:15px;opacity:0;animation:show .9s ease 5s forwards}
-  .counter span{display:inline-block;min-width:2ch;font-weight:600;color:#e2457f}
-  .hint{position:fixed;bottom:16px;left:0;right:0;font-size:13px;opacity:0;animation:show 1s ease 6s forwards;color:#9b4b6c}
-  @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
-</style>
-</head>
-<body>
-<div class="sky" id="sky" aria-hidden="true"></div>
-
-<div class="stage" aria-hidden="true">
-  <div class="ground"></div>
-  <div class="kiss">💋</div>
-
-  <!-- Ela: pinguim com lacinho -->
-  <div class="peng her"><div class="waddle"><div class="lean">
-    <svg viewBox="0 0 160 180">
-      <ellipse cx="44" cy="172" rx="16" ry="6" fill="#f6a23c"/><ellipse cx="96" cy="172" rx="16" ry="6" fill="#f6a23c"/>
-      <ellipse cx="70" cy="104" rx="56" ry="66" fill="#3b3f63"/>
-      <ellipse cx="18" cy="110" rx="10" ry="30" fill="#2f3352" transform="rotate(18 18 110)"/>
-      <ellipse cx="122" cy="110" rx="10" ry="30" fill="#2f3352" transform="rotate(-18 122 110)"/>
-      <ellipse cx="74" cy="116" rx="40" ry="48" fill="#fffaf5"/>
-      <g class="blink"><ellipse class="eye" cx="66" cy="78" rx="6" ry="8" fill="#2a1c26"/><ellipse class="eye" cx="96" cy="78" rx="6" ry="8" fill="#2a1c26"/></g>
-      <circle cx="68" cy="75" r="2" fill="#fff"/><circle cx="98" cy="75" r="2" fill="#fff"/>
-      <ellipse cx="56" cy="94" rx="8" ry="5" fill="#ff9ec0" opacity=".8"/><ellipse cx="108" cy="94" rx="8" ry="5" fill="#ff9ec0" opacity=".8"/>
-      <path d="M78 88 l18 6 -18 6z" fill="#f6a23c"/>
-      <g transform="translate(46 36) rotate(-14)">
-        <path d="M0 0 C-22 -16 -24 16 0 6 Z" fill="#ff5c93"/><path d="M0 0 C22 -16 24 16 0 6 Z" fill="#ff5c93"/>
-        <circle cx="0" cy="3" r="6" fill="#e2457f"/>
-      </g>
-    </svg>
-  </div></div></div>
-
-  <!-- Ele: pinguim com gravatinha -->
-  <div class="peng him"><div class="waddle"><div class="lean">
-    <svg viewBox="0 0 160 180">
-      <ellipse cx="64" cy="172" rx="16" ry="6" fill="#f6a23c"/><ellipse cx="116" cy="172" rx="16" ry="6" fill="#f6a23c"/>
-      <ellipse cx="90" cy="100" rx="60" ry="70" fill="#2f3352"/>
-      <ellipse cx="36" cy="108" rx="10" ry="32" fill="#262a45" transform="rotate(18 36 108)"/>
-      <ellipse cx="144" cy="108" rx="10" ry="32" fill="#262a45" transform="rotate(-18 144 108)"/>
-      <ellipse cx="86" cy="114" rx="42" ry="50" fill="#fffaf5"/>
-      <g class="blink"><ellipse class="eye" cx="64" cy="74" rx="6" ry="8" fill="#2a1c26"/><ellipse class="eye" cx="94" cy="74" rx="6" ry="8" fill="#2a1c26"/></g>
-      <circle cx="66" cy="71" r="2" fill="#fff"/><circle cx="96" cy="71" r="2" fill="#fff"/>
-      <ellipse cx="52" cy="90" rx="8" ry="5" fill="#ff9ec0" opacity=".7"/><ellipse cx="104" cy="90" rx="8" ry="5" fill="#ff9ec0" opacity=".7"/>
-      <path d="M62 84 l-18 6 18 6z" fill="#f6a23c"/>
-      <g transform="translate(86 128)">
-        <path d="M0 0 L-16 -9 L-16 9 Z" fill="#e2457f"/><path d="M0 0 L16 -9 L16 9 Z" fill="#e2457f"/>
-        <circle r="4.5" fill="#c23468"/>
-      </g>
-    </svg>
-  </div></div></div>
-</div>
-
-<h1>Beatriz, meu amor</h1>
-<p class="sub">Feliz <b>1 mês de casados</b>! Bodas de beijinho 💋</p>
-<p class="counter">Beijinhos mandados hoje: <span id="n">0</span></p>
-<p class="hint">toque na tela para mandar mais beijinhos</p>
-
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background-color:#f3e3d6;background-image:radial-gradient(#b1867029 .8px,transparent .9px);background-size:6px 6px;color:#522c34;font:16px Georgia,serif;padding:24px 14px}
+main{position:relative;isolation:isolate;text-align:center;background:#fff8ed;border:1px solid #cfaea0;border-radius:6px;width:min(100%,460px);padding:34px clamp(18px,5vw,38px) 25px;box-shadow:4px 5px 0 -1px #f9efe2,5px 6px 0 -1px #cfaea0,0 16px 60px #673a3820}main:before{content:"";position:absolute;inset:8px;border:1px solid #e5cec0;border-radius:2px;pointer-events:none}header,footer{display:flex;align-items:center;justify-content:space-between;font:600 10px/1.4 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#80555a}header{border-bottom:1px solid #dec4b7;padding-bottom:14px}footer{border-top:1px solid #dec4b7;margin-top:25px;padding-top:14px}h1{font-size:clamp(38px,9vw,54px);font-weight:400;letter-spacing:-.05em;line-height:1.04;margin:22px 0 8px}h1 em{color:#9c394f}p{font-size:18px;line-height:1.5;max-width:32ch;margin:10px auto 20px}.stage{height:clamp(145px,25vh,208px);display:grid;place-items:center;position:relative}.envelope{position:relative;width:155px;height:96px;background:#edbcc0;border:1px solid #b87281;border-radius:4px;transform:rotate(-7deg);box-shadow:2px 8px 13px #84495321}.envelope:before{content:"";position:absolute;inset:0;background:#f7cfd1;clip-path:polygon(0 0,100% 0,50% 65%)}.seal{position:absolute;top:39%;left:40%;border-radius:50%;background:#9a354d;color:#ffe8db;font-size:21px;width:31px;height:31px;line-height:31px}.stage img{height:100%;max-width:95%;object-fit:contain;position:absolute}.heart{position:absolute;color:#b13e58;bottom:10%;pointer-events:none;animation:rise 1.5s ease-out forwards}@keyframes rise{from{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}to{opacity:0;transform:translate(var(--drift),-140px) rotate(18deg)}}button{border:0;border-radius:99px;padding:14px 25px;color:white;background:#85334a;font:600 15px system-ui,sans-serif;cursor:pointer}button:hover{background:#70263d}button:focus-visible{outline:3px solid #bd7888;outline-offset:3px}[hidden]{display:none!important}.name{font-style:italic;color:#94384e}.opened .envelope{animation:open .55s both}@keyframes open{to{transform:translateY(-15px) rotate(4deg);opacity:0}}@media(prefers-reduced-motion:reduce){*,*:before{animation-duration:.01ms!important}}
+.contar{display:block;width:fit-content;margin:14px auto 0;padding:9px 18px;border:1px solid #cda9a6;border-radius:99px;color:#85334a;text-decoration:none;font:600 14px system-ui,sans-serif}.contar:hover{background:#fae9df}</style><main><header><span>Lucas &amp; Beatriz</span><span>01 · 12 · 2026</span></header>
+<div class="stage"><div class="envelope" aria-hidden="true"><span class="seal">♥</span></div><img hidden alt="Bubu e Dudu dando um beijinho"></div>
+<section aria-live="polite"><h1>Um beijinho<br><em>pra você, Bia.</em></h1><p>Faz um mês que eu te vi chegar pra casar comigo. Guardei uma coisa aqui pra você.</p></section>
+<button type="button">Abrir meu beijinho ♡</button><a class="contar" href="beijinhos.html">Contar beijinhos ♡</a><footer><span>Bodas de beijinho</span><span>Com amor, Lucas</span></footer></main>
 <script>
-  const sky = document.getElementById('sky');
-  const icons = ['💗','💕','💖','💋','💞','❤️'];
-  function heart(x, y, big){
-    const e = document.createElement('div');
-    e.className = 'float';
-    e.textContent = icons[Math.floor(Math.random()*icons.length)];
-    const dur = 5 + Math.random()*5;
-    e.style.left = (x ?? Math.random()*100 + 'vw');
-    if (y != null) e.style.bottom = (innerHeight - y) + 'px';
-    e.style.fontSize = (big ? 26 + Math.random()*18 : 14 + Math.random()*16) + 'px';
-    e.style.setProperty('--dx', (Math.random()*120 - 60) + 'px');
-    e.style.setProperty('--rot', (Math.random()*80 - 40) + 'deg');
-    e.style.animationDuration = dur + 's';
-    sky.appendChild(e);
-    setTimeout(() => e.remove(), dur*1000);
-  }
-  setInterval(() => heart(), 450);
-  for (let i = 0; i < 12; i++) setTimeout(() => heart(), i*120);
-
-  let n = 0; const out = document.getElementById('n');
-  addEventListener('pointerdown', ev => {
-    for (let i = 0; i < 8; i++) heart(ev.clientX - 10 + (Math.random()*40 - 20) + 'px', ev.clientY, true);
-    out.textContent = ++n;
-  });
-</script>
-</body>
-</html>
+const card=document.querySelector('main'),stage=document.querySelector('.stage'),gif=document.querySelector('img'),title=document.querySelector('h1'),note=document.querySelector('p'),button=document.querySelector('button');
+let opened=false,loaded=false;
+function showBears(){if(opened && loaded){gif.hidden=false;document.querySelector('.envelope').hidden=true}}
+gif.onload=()=>{loaded=true;showBears()};
+gif.src='https://media.tenor.com/eUwQPlnwsHAAAAAj/bubu-kisses-dudu-bubu-dudu.gif';
+function hearts(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<9;i++){const heart=document.createElement('span');heart.className='heart';heart.textContent='♥';heart.setAttribute('aria-hidden','true');heart.style.left=(18+Math.random()*62)+'%';heart.style.fontSize=(13+Math.random()*15)+'px';heart.style.setProperty('--drift',(Math.random()*56-28)+'px');heart.style.animationDelay=(i*.045)+'s';stage.append(heart);setTimeout(()=>heart.remove(),2000)}}
+button.addEventListener('click',()=>{if(!opened){opened=true;showBears();title.innerHTML='Um mês de <em>nós.</em>';note.innerHTML='Bia, eu casaria com você de novo hoje. E amanhã também. Te amo, minha esposa!';button.textContent='Quero mais um beijinho ♡'}hearts()});
+</script></html>

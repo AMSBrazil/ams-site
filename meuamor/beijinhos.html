@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Bodas de beijinho 💋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap">
+<style>
+  :root{--pink:#ff7aa8;--pink-2:#ffd1e1;--cream:#fff6f9;--ink:#4a2338}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);overflow:hidden;
+    background:radial-gradient(120% 90% at 50% 0%,#fff 0%,var(--pink-2) 55%,#ffb3cd 100%);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+    -webkit-tap-highlight-color:transparent;user-select:none;cursor:pointer
+  }
+  .sky{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .float{position:absolute;bottom:-40px;font-size:22px;opacity:.85;animation:rise linear forwards}
+  @keyframes rise{to{transform:translate(var(--dx),-115vh) rotate(var(--rot));opacity:0}}
+
+  h1{font-family:'Pacifico',cursive;font-weight:400;font-size:clamp(34px,8vw,72px);margin:0 16px;color:#e2457f;
+     text-shadow:0 3px 0 #fff;opacity:0;transform:translateY(16px);animation:show .9s ease 3.6s forwards}
+  .sub{font-size:clamp(16px,3.6vw,24px);margin:10px 16px 0;opacity:0;animation:show .9s ease 4.3s forwards}
+  .sub b{color:#e2457f}
+  @keyframes show{to{opacity:1;transform:none}}
+
+  .stage{position:relative;width:min(560px,94vw);height:min(300px,58vw);margin-top:18px}
+  .ground{position:absolute;left:8%;right:8%;bottom:6%;height:14%;border-radius:50%;background:rgba(226,69,127,.13)}
+  .dupla{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;animation:chegada .85s ease-out}
+  @keyframes chegada{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .kiss{position:absolute;left:50%;top:18%;font-size:clamp(28px,7vw,44px);transform:translate(-50%,0) scale(0);
+        animation:kiss 3.2s ease-in-out 2.7s infinite}
+  @keyframes kiss{0%,30%{transform:translate(-50%,0) scale(0);opacity:0}42%{transform:translate(-50%,-14px) scale(1.15);opacity:1}
+                  62%{transform:translate(-50%,-34px) scale(1);opacity:1}80%,100%{transform:translate(-50%,-60px) scale(.6);opacity:0}}
+
+  .counter{margin-top:18px;font-size:15px;opacity:0;animation:show .9s ease 5s forwards}
+  .counter span{display:inline-block;min-width:2ch;font-weight:600;color:#e2457f}
+  .hint{position:fixed;bottom:16px;left:0;right:0;font-size:13px;opacity:0;animation:show 1s ease 6s forwards;color:#9b4b6c}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<div class="stage" aria-hidden="true">
+  <div class="ground"></div>
+  <div class="kiss">💋</div>
+
+  <img class="dupla" src="https://media.tenor.com/eUwQPlnwsHAAAAAj/bubu-kisses-dudu-bubu-dudu.gif" alt="">
+</div>
+
+<h1>Beatriz, meu amor</h1>
+<p class="sub">Feliz <b>1 mês de casados</b>! Bodas de beijinho 💋</p>
+<p class="counter">Beijinhos de hoje: <span id="n">0</span> · Beijinhos no total: <span id="total">0</span></p>
+<p class="hint">toque na tela para mandar mais beijinhos</p>
+
+<script>
+  const sky = document.getElementById('sky');
+  const icons = ['💗','💕','💖','💋','💞','❤️'];
+  function heart(x, y, big){
+    const e = document.createElement('div');
+    e.className = 'float';
+    e.textContent = icons[Math.floor(Math.random()*icons.length)];
+    const dur = 5 + Math.random()*5;
+    e.style.left = (x ?? Math.random()*100 + 'vw');
+    if (y != null) e.style.bottom = (innerHeight - y) + 'px';
+    e.style.fontSize = (big ? 26 + Math.random()*18 : 14 + Math.random()*16) + 'px';
+    e.style.setProperty('--dx', (Math.random()*120 - 60) + 'px');
+    e.style.setProperty('--rot', (Math.random()*80 - 40) + 'deg');
+    e.style.animationDuration = dur + 's';
+    sky.appendChild(e);
+    setTimeout(() => e.remove(), dur*1000);
+  }
+  setInterval(() => heart(), 450);
+  for (let i = 0; i < 12; i++) setTimeout(() => heart(), i*120);
+
+  // Beijinhos do dia e total, compartilhados entre os dois celulares (contador no servidor).
+  const API = '/api/beijinhos';
+  const outHoje = document.getElementById('n'), outTotal = document.getElementById('total');
+  let srv = { hoje: 0, total: 0 };   // último valor do servidor
+  let pendentes = 0, enviando = false, timer = null;
+  const mostra = () => { outHoje.textContent = srv.hoje + pendentes; outTotal.textContent = srv.total + pendentes; };
+  async function busca() {
+    if (enviando || pendentes) return;
+    try { const r = await fetch(API, { cache: 'no-store' }); if (r.ok) { srv = await r.json(); mostra(); } } catch (e) {}
+  }
+  async function envia() {
+    timer = null;
+    if (!pendentes || enviando) return;
+    const n = Math.min(pendentes, 50); enviando = true;
+    try {
+      const r = await fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ n }) });
+      if (r.ok) { srv = await r.json(); pendentes -= n; }
+    } catch (e) {}
+    enviando = false; mostra();
+    if (pendentes) timer = setTimeout(envia, 1500);
+  }
+  addEventListener('pointerdown', ev => {
+    for (let i = 0; i < 8; i++) heart(ev.clientX - 10 + (Math.random()*40 - 20) + 'px', ev.clientY, true);
+    pendentes++; mostra();
+    if (!timer) timer = setTimeout(envia, 500);
+  });
+  busca(); setInterval(busca, 4000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) busca(); });
+</script>
+</body>
+</html>
