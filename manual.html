@@ -576,12 +576,12 @@
           'Resume': 'Continuar', 'Preferences': 'Preferências', 'Recording folder': 'Pasta de gravação',
           'Recording output': 'Saída da gravação', 'Process': 'Processar', 'Process raw data': 'Processar dados brutos',
           'Pupil Data': 'Dados da pupila', 'REC': 'Gravar', 'Raw': 'Bruto', 'Record': 'Gravar', 'Reset': 'Reiniciar',
-          'Reset ALL to default': 'Restaurar tudo', 'Run': 'Iniciar', 'Save preview video': 'Salvar vídeo do preview',
+          'Reset ALL to default': 'Resetar', 'Run': 'Iniciar', 'Save preview video': 'Salvar vídeo do preview',
           'Start': 'Iniciar', 'Stop': 'Parar', 'Threshold': 'Limiar', 'Auto': 'Automático', 'points': 'pontos',
           'off': 'desligado', 'on': 'ligado', 'ARMED': 'ARMADO', 'FAILED': 'FALHOU', 'Eye Setup': 'Ajuste dos olhos',
           'Pupil setup': 'Ajuste dos olhos', 'Error report': 'Relatório de erro', 'Enable LSL mode': 'Ativar modo LSL',
           'Head Pose Baseline': 'Referência da cabeça', 'Remove raw files after processing': 'Remover arquivos brutos ao concluir',
-          'Clear ROI L / Clear ROI R': 'Limpar ROI E / Limpar ROI D', 'Pick ROI L / Pick ROI R': 'Selecionar ROI E / Selecionar ROI D',
+          'Clear ROI L / Clear ROI R': 'Limpar ROI E / Limpar ROI D', 'Pick ROI L / Pick ROI R': 'Desenhar ROI E / Desenhar ROI D',
           'Eye Setup → Accept': 'Ajuste dos olhos → Aceitar', 'Preferences → Recording folder': 'Preferências → Pasta de gravação',
           'Error quiver — Standard': 'Mapa de erros — Standard', 'Error quiver — Robust': 'Mapa de erros — Robust'
         };
@@ -597,7 +597,7 @@
           ['Pupil size (mm):', 'Tamanho da pupila (mm):'], ['Pupil size (px):', 'Tamanho da pupila (px):'],
           ['Pupil (mm):', 'Pupila (mm):'], ['Pupil (px):', 'Pupila (px):'],
           ['Quaternion head pose:', 'Pose da cabeça (quatérnio):'], ['Raw head pose:', 'Pose da cabeça bruta:'],
-          ['Game rotation vector:', 'Vetor de rotação sem magnetômetro:'], ['Rotation vector:', 'Vetor de rotação:'],
+          ['POV:', 'POV (vídeo com o olhar):'],
           ['World camera preview / World camera recording:', 'Preview da câmera de cena / Gravação da câmera de cena:'],
           ['Fixation:', 'Fixação:'], ['Saccades:', 'Sacadas:'], ['Raw:', 'Bruto:']
         ];
@@ -616,6 +616,32 @@
               for (const [a, b] of phrases) if (t.includes(a)) t = t.split(a).join(b);
             }
             if (t !== n.nodeValue) n.nodeValue = t;
+          }
+        }
+      }
+
+      // "câmera POV" / "world cam" -> "câmera de cena" (nome usado no software em português).
+      {
+        const swaps = [['câmera POV (world cam)', 'câmera de cena'], ['Câmera POV', 'Câmera de cena'], ['câmera POV', 'câmera de cena'],
+                       ['World Cam', 'Câmera de cena'], ['world cam', 'câmera de cena'],
+                       ['após o Process', 'após Processar'], ['utilize Process', 'utilize Processar'],
+                       ['botão Start', 'botão Iniciar'], ['Head Pose Baseline', 'Referência da cabeça'], ['o Pupil setup', 'o Ajuste dos olhos'],
+                       ['aumento de Circularity', 'aumento de Circularidade'], ['ajuste de Threshold', 'ajuste de Limiar'],
+                       ['A projeção do olhar não aparece após Process', 'A projeção do olhar não aparece após Processar']];
+        const scope = doc.querySelector('main') || doc.body;
+        const walker = doc.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+        const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+        for (const n of nodes) {
+          if (!n.parentElement || n.parentElement.closest('code, pre, script, style, .notranslate')) continue;
+          let t = n.nodeValue;
+          for (const [a, b] of swaps) if (t.includes(a)) t = t.split(a).join(b);
+          if (t !== n.nodeValue) n.nodeValue = t;
+        }
+        for (const el of Array.from(scope.querySelectorAll('[title], [aria-label], img[alt]'))) {
+          for (const at of ['title', 'aria-label', 'alt']) {
+            const v = el.getAttribute(at); if (!v) continue;
+            let t = v; for (const [a, b] of swaps) if (t.includes(a)) t = t.split(a).join(b);
+            if (t !== v) el.setAttribute(at, t);
           }
         }
       }
