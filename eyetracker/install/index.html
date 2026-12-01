@@ -892,7 +892,7 @@ html[lang="pt-BR"] .download-btn-install:focus-visible{
 <span data-i18n="meta_version">VERSÃO ATUAL</span>
 <strong>1.2 beta</strong>
 <div class="download-actions">
-<a aria-label="Baixar instalador completo do AMS Eye Tracker (EXE)" class="download-btn download-btn-install" href="https://github.com/AMSBrazil/AMS-EyeTracker-Releases/releases/download/v1.2_beta/ams-install.exe" title="Baixar instalador completo (EXE)">
+<a aria-label="Baixar instalador completo do AMS Eye Tracker (EXE)" class="download-btn download-btn-install" href="../../ams-install.exe" title="Baixar instalador completo (EXE)">
 <svg aria-hidden="true" viewbox="0 0 24 24">
 <path d="M12 3v12"></path>
 <path d="m7 10 5 5 5-5"></path>
@@ -1075,7 +1075,7 @@ Esta seção reúne atualizações incorporadas ao Eye Tracker e recursos planej
 <h3 data-i18n="roadmap_v102_feat7_title">Suporte aprimorado para computadores próximos aos requisitos mínimos</h3>
 <p data-i18n-html="roadmap_v102_feat7_desc">A versão 1.0.2 beta inclui o novo launcher "AMS Eye Tracker.exe", desenvolvido para proporcionar uma inicialização mais rápida e responsiva. Também disponibilizamos o <strong>AMS CleanStart</strong>, um gerenciador de recursos opcional que fecha os principais aplicativos e processos em segundo plano configurados no utilitário e executa uma limpeza de memória para liberar recursos antes do uso do Eye Tracker.</p>
 <div class="resource-helper-actions">
-<a aria-label="Baixar AMS CleanStart" class="resource-helper-btn" href="https://amsbrazil.com/ams-flush" onclick="event.preventDefault(); window.location.href='https://github.com/AMSBrazil/AMS-EyeTracker-Releases/releases/download/v1.0.23-beta/AMS_CleanStart.zip';" title="Baixar AMS CleanStart">
+<a aria-label="Baixar AMS CleanStart" class="resource-helper-btn" href="../../AMS_CleanStart.zip" title="Baixar AMS CleanStart">
 <svg aria-hidden="true" viewbox="0 0 24 24">
 <path d="M12 3v12"></path>
 <path d="m7 10 5 5 5-5"></path>
@@ -1198,17 +1198,6 @@ Esta seção reúne atualizações incorporadas ao Eye Tracker e recursos planej
 </div>
 </div>
 </div>
-<blockquote class="notice update-install-note">
-<h3 data-i18n="roadmap_v12_install_note_title">Sugestão para atualização — desinstalação prévia (opcional)</h3>
-<p data-i18n="roadmap_v12_install_note_intro">Para atualizar para a versão 1.2 beta, sugerimos desinstalar a versão anterior do AMS Eye Tracker e o MATLAB Runtime (MathWorks) correspondente antes de usar o novo instalador. As instalações anteriores do AMS Eye Tracker e os componentes antigos do MATLAB Runtime podem ocupar mais de 1 GB no disco. Como esses componentes são substituídos pelos necessários à nova versão, não precisam permanecer instalados para o funcionamento do AMS Eye Tracker atualizado, e sua remoção pode liberar espaço de armazenamento. Caso escolha realizar a desinstalação, siga as orientações abaixo.</p>
-<ol>
-<li data-i18n-html="roadmap_v12_install_note_step1">Feche o AMS Eye Tracker e faça uma cópia de segurança dos arquivos de calibração, sessões e demais dados importantes.</li>
-<li data-i18n-html="roadmap_v12_install_note_step2">No Windows, acesse <strong>Configurações → Aplicativos → Aplicativos instalados</strong> (Windows 11) ou <strong>Aplicativos e recursos</strong> (Windows 10).</li>
-<li data-i18n-html="roadmap_v12_install_note_step3">Localize o <strong>AMS Eye Tracker</strong>, selecione <strong>Desinstalar</strong> e siga as instruções na tela.</li>
-<li data-i18n-html="roadmap_v12_install_note_step4">Na mesma lista, localize o <strong>MATLAB Runtime</strong> (MathWorks) correspondente à versão anterior do AMS Eye Tracker e selecione <strong>Desinstalar</strong>. Se outro software depender desse Runtime, mantenha-o instalado.</li>
-<li data-i18n-html="roadmap_v12_install_note_step5">Reinicie o computador, baixe o instalador completo da versão 1.2 beta pelo botão verde desta página e execute <code>ams-install.exe</code>.</li>
-</ol>
-</blockquote>
 <div aria-label="Lançamento oficial AMS Eye Tracker 1.0" class="official-release">
 <div class="version-badge" data-i18n="roadmap_v13_badge">Versão 1.0 · Lançamento oficial previsto entre dezembro/2026 e janeiro/2027</div>
 <div class="feature-grid">
@@ -1224,7 +1213,7 @@ Esta seção reúne atualizações incorporadas ao Eye Tracker e recursos planej
 <p data-i18n="roadmap_hw_feat1_desc">Nova estrutura vestível, com design minimalista e aprimoramentos voltados à ergonomia.</p>
 </div>
 </div>
-<div class="feature-card performance-highlight">
+<div class="feature-card">
 <div aria-label="IMU XYZ" class="feature-icon">
 <svg aria-hidden="true" viewbox="0 0 24 24">
 <path d="M6 18h10"></path><path d="m16 18-2-1.5"></path><path d="m16 18-2 1.5"></path>
@@ -1319,18 +1308,6 @@ Esta seção reúne atualizações incorporadas ao Eye Tracker e recursos planej
   if(btnPT) btnPT.addEventListener('click',()=>applyLang('pt'));
   if(btnEN) btnEN.addEventListener('click',()=>applyLang('en'));
   applyLang(detectLang());
-})();
-</script>
-<script>
-/* Botão "Instalador": usa www.amsbrazil.com/ams-install.exe quando o Worker de downloads estiver ativo
-   (testa o endereço; se não responder, mantém o link atual do GitHub). */
-(function(){
-  var btn = document.querySelector('.download-btn-install');
-  if (!btn || !/^https?:$/.test(location.protocol)) return;
-  fetch('/ams-install.exe', {method: 'HEAD', cache: 'no-store'}).then(function(r){
-    var type = (r.headers.get('content-type') || '').toLowerCase();
-    if (r.ok && type.indexOf('text/html') === -1) btn.href = '/ams-install.exe';
-  }).catch(function(){});
 })();
 </script>
 </body>

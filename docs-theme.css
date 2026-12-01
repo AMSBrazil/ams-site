@@ -154,3 +154,7 @@ html.ams-manual body{background:linear-gradient(135deg,#f4f4f4 0%,#e7e7e7 100%) 
 .ams-manual .ams-lsl-box code{background:#1f1f1c;color:var(--ams-lime);border:1px solid #2c2c2a}
 .ams-manual .ams-lsl-box a{color:var(--ams-lime);text-decoration:underline;text-underline-offset:3px}
 .ams-manual .ams-lsl-more{margin:.4rem 0 0;font-size:.95rem}
+
+/* Manual: botão para o guia de instalação no topo */
+.ams-manual a.ams-install-chip{background:var(--ams-lime,#d4ff00);color:#111;border-color:var(--ams-lime,#d4ff00);text-decoration:none;font-weight:600}
+.ams-manual a.ams-install-chip:hover{filter:brightness(1.08)}

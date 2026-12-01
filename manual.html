@@ -509,7 +509,14 @@
 
       // Data da atualização do manual e marca atual no topo.
       for (const chip of Array.from(doc.querySelectorAll('.meta-chip'))) {
-        if (/Atualiza/i.test(chip.textContent)) chip.textContent = 'Atualização: 29 de novembro de 2026';
+        if (/Atualiza/i.test(chip.textContent)) chip.textContent = 'Atualização: 01 de dezembro de 2026';
+        else if (/^\s*Windows\s*$/i.test(chip.textContent)) {
+          const a = doc.createElement('a');
+          a.className = 'meta-chip ams-install-chip';
+          a.href = 'eyetracker/install/';
+          a.textContent = 'Guia de instalação ↗';
+          chip.replaceWith(a);
+        }
       }
       const brand = doc.querySelector('.topbar .brand');
       if (brand) {
@@ -521,6 +528,11 @@
           t.innerHTML = '<span class="brand-name">AMS | Eye Tracker</span><span class="brand-sub">Manual</span>';
           brand.appendChild(t);
         }
+      }
+
+      // Remove o aviso antigo da atualização 1.0.2 (câmera POV).
+      for (const c of Array.from(doc.querySelectorAll('.callout'))) {
+        if (/Atualização 1\.0\.2/.test(c.textContent || '')) c.remove();
       }
 
       // Box: dados ao vivo via LSL (fim da seção Gravação).
@@ -545,7 +557,7 @@
       doc.documentElement.classList.add('ams-doc', 'ams-manual');
       [['preconnect', 'https://fonts.googleapis.com'],
        ['stylesheet', 'https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500;600&display=swap'],
-       ['stylesheet', 'docs-theme.css?v=7'],
+       ['stylesheet', 'docs-theme.css?v=8'],
        ['icon', 'favicon.ico'],
        ['apple-touch-icon', 'apple-touch-icon.png']].forEach(([rel, href]) => {
         const l = doc.createElement('link'); l.rel = rel; l.href = href; doc.head.appendChild(l);

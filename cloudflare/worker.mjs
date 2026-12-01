@@ -1,5 +1,6 @@
 /* Worker de formulários AMS — rota /api/forms/*  (www.amsbrazil.com e amsbrazil.com)
-   Secrets: TURNSTILE_SECRET, CONTACT_ENDPOINT (Formspree), SHEET_ENDPOINT (Apps Script)
+   Secrets: TURNSTILE_SECRET, CONTACT_ENDPOINT (Apps Script de contato ou Formspree), SHEET_ENDPOINT (Apps Script)
+   Opcional: CONTACT_KEY (mesma CHAVE do contato-apps-script.gs)
    Opcional: binding de rate limit FORM_LIMITER (ver wrangler.toml)
    Diagnóstico: cada envio gera uma linha de log (sem dados pessoais) visível em
    Cloudflare → Workers & Pages → ams-forms → Logs. */
@@ -86,6 +87,22 @@ export default {
       if (spam) fields.set('_subject', '[possível spam] ' + String(fields.get('_subject') || 'Contato via site AMS'));
 
       [...HONEYPOTS, 'cf-turnstile-response', '_t'].forEach(k => fields.delete(k));
+
+      // Contato via Google Apps Script (planilha + e-mail): envia JSON e só confirma se o script responder {"ok":true}.
+      if (!sheet && /script\.google(usercontent)?\.com/i.test(endpoint)) {
+        const data = Object.fromEntries(fields);
+        if (env.CONTACT_KEY) data._key = env.CONTACT_KEY;
+        const up = await fetch(endpoint, {
+          method: 'POST', redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(data)
+        });
+        let ok = false, error;
+        try { const j = JSON.parse(await up.text()); ok = j.ok === true; error = j.error; } catch { error = 'resposta não-JSON'; }
+        log(kind, ok ? 'encaminhado' : 'erro no destino', { destino: 'apps-script', status: up.status, error, spam: spam || undefined });
+        return new Response(null, { status: ok ? 204 : 502 });
+      }
+
       const upstream = await fetch(endpoint, {
         method: 'POST',
         headers: sheet ? { 'Content-Type': 'text/plain;charset=utf-8' } : { 'Accept': 'application/json' },
