@@ -178,3 +178,33 @@ html.ams-manual body{background:linear-gradient(135deg,#f4f4f4 0%,#e7e7e7 100%) 
 .ams-install .topbar .langBtn[aria-pressed="true"],.ams-install .topbar .langBtn:hover{background:var(--ams-lime);color:#111;border:0}
 .ams-install .topbar .small-btn{font-family:Lexend,system-ui,sans-serif;font-size:15px;padding:.62rem .78rem;border:1px solid rgba(255,255,255,.18);border-radius:10px;color:#fff;background:rgba(255,255,255,.08);font-weight:500;text-decoration:none}
 .ams-install .topbar .small-btn:hover{background:rgba(255,255,255,.15);color:#fff}
+
+/* Manual: data da última atualização sem caixa, acima do botão do guia */
+.ams-manual .ams-updated{margin:1.2rem 0 .7rem;color:#bdbdbd;font-size:.9rem}
+.ams-manual .ams-updated + .meta-row{margin-top:0}
+
+/* Guia: menu lateral igual ao do manual (fixo à esquerda, destaca a seção atual) */
+.ams-install .hero-updated{margin:14px 0 0;color:#bdbdbd;font-size:15px}
+.ams-install .topbar-inner{max-width:1460px}
+html.ams-install{--ams-topbar-h:78px}
+.ams-install .ams-shell{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1460px;margin:0 auto}
+.ams-install .ams-shell-main{min-width:0}
+.ams-install .ams-sidebar{position:sticky;top:var(--ams-topbar-h,86px);align-self:start;height:calc(100vh - var(--ams-topbar-h,86px));overflow:auto;padding:1.5rem 1rem 2rem;background:#fff;border-right:1px solid var(--ams-line)}
+.ams-install .sidebar-label{margin:0 0 .65rem .7rem;color:#757575;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.ams-install .nav-list{display:grid;gap:.2rem;margin:0;padding:0;list-style:none}
+.ams-install .nav-list a{display:grid;grid-template-columns:1.7rem 1fr;gap:.35rem;align-items:center;padding:.53rem .72rem;border-radius:9px;color:#494949;font-size:.91rem;text-decoration:none}
+.ams-install .nav-list a span:first-child{color:#8a8a8a;font-size:.78rem;font-weight:800}
+.ams-install .nav-list a:hover{background:var(--ams-cream);color:var(--ams-ink)}
+.ams-install .nav-list a.active{background:var(--ams-ink);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.ams-install .nav-list a.active span:first-child{color:var(--ams-lime)}
+.ams-install .content-layout{grid-template-columns:minmax(0,1fr)}
+.ams-install .doc-section{scroll-margin-top:100px}
+.ams-install .doc-section h2[id]{scroll-margin-top:100px}
+@media (max-width:900px){
+  .ams-install .ams-shell{display:block}
+  .ams-install .ams-sidebar{position:sticky;top:70px;z-index:15;height:auto;padding:.5rem .6rem;border-right:0;border-bottom:1px solid var(--ams-line);overflow-x:auto}
+  .ams-install .sidebar-label{display:none}
+  .ams-install .nav-list{display:flex;gap:.3rem;width:max-content}
+  .ams-install .nav-list a{white-space:nowrap}
+}
+@media print{.ams-install .ams-sidebar{display:none!important}.ams-install .ams-shell{display:block}}

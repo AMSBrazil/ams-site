@@ -509,7 +509,13 @@
 
       // Data da atualização do manual e marca atual no topo.
       for (const chip of Array.from(doc.querySelectorAll('.meta-chip'))) {
-        if (/Atualiza/i.test(chip.textContent)) chip.textContent = 'Atualização: 01 de dezembro de 2026';
+        if (/Atualiza/i.test(chip.textContent)) {
+          const up = doc.createElement('p');
+          up.className = 'ams-updated';
+          up.textContent = 'Última atualização: 01 de dezembro de 2026';
+          chip.parentElement.parentElement.insertBefore(up, chip.parentElement);
+          chip.remove();
+        }
         else if (/^\s*Windows\s*$/i.test(chip.textContent)) {
           const a = doc.createElement('a');
           a.className = 'meta-chip ams-install-chip';
@@ -535,6 +541,11 @@
         if (/Atualização 1\.0\.2/.test(c.textContent || '')) c.remove();
       }
 
+      // Remove a frase sobre a mensagem "Stopping and saving...".
+      for (const p of Array.from(doc.querySelectorAll('p'))) {
+        if (p.innerHTML.includes('Stopping and saving')) p.innerHTML = p.innerHTML.replace(/\s*A mensagem <code>Stopping and saving\.\.\.<\/code> aparece enquanto os dados são registrados\./, '');
+      }
+
       // Box: dados ao vivo via LSL (fim da seção Gravação).
       const recSection = doc.querySelector('#gravacao');
       if (recSection && !recSection.querySelector('.ams-lsl-box')) {
@@ -557,7 +568,7 @@
       doc.documentElement.classList.add('ams-doc', 'ams-manual');
       [['preconnect', 'https://fonts.googleapis.com'],
        ['stylesheet', 'https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500;600&display=swap'],
-       ['stylesheet', 'docs-theme.css?v=10'],
+       ['stylesheet', 'docs-theme.css?v=11'],
        ['icon', 'favicon.ico'],
        ['apple-touch-icon', 'apple-touch-icon.png']].forEach(([rel, href]) => {
         const l = doc.createElement('link'); l.rel = rel; l.href = href; doc.head.appendChild(l);
