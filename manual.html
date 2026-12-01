@@ -546,6 +546,26 @@
         if (p.innerHTML.includes('Stopping and saving')) p.innerHTML = p.innerHTML.replace(/\s*A mensagem <code>Stopping and saving\.\.\.<\/code> aparece enquanto os dados são registrados\./, '');
       }
 
+      // Calibração: exibição do olhar (painel Gaze display, v1.2.1).
+      const calSection = doc.querySelector('#calibracao');
+      if (calSection && !calSection.querySelector('.ams-gaze-display')) {
+        const plotsTitle = Array.from(calSection.querySelectorAll('h3')).find(h => /Plots diagn/i.test(h.textContent || ''));
+        const gd = doc.createElement('div');
+        gd.className = 'ams-gaze-display';
+        gd.id = 'exibicao-do-olhar';
+        gd.innerHTML = `
+          <h3>Exibição do olhar (<span class="notranslate">Gaze display</span>)</h3>
+          <p>Depois do <strong>Process</strong>, aparece o botão <strong class="notranslate">Gaze display</strong> na janela de calibração. Ele abre um painel para escolher como o olhar é desenhado sobre a imagem da câmera de cena:</p>
+          <ul>
+            <li><strong>Quais modelos aparecem:</strong> marque <strong class="notranslate">Standard</strong> (amarelo) e/ou <strong class="notranslate">Robust</strong> (roxo). É possível exibir os dois, apenas um ou nenhum. O <strong class="notranslate">Aptag</strong>, quando usado, aparece sempre.</li>
+            <li><strong class="notranslate">Size</strong>: tamanho do círculo do olhar, de 6 a 60 px.</li>
+            <li><strong class="notranslate">Opacity</strong>: transparência do preenchimento do círculo, de 5% a 100%.</li>
+            <li><strong class="notranslate">Reset</strong>: volta ao padrão (os dois modelos, 20 px e 60%).</li>
+          </ul>
+          <div class="callout warning"><strong>Vale para a visualização e para a gravação:</strong> as mudanças aparecem na hora no preview (na calibração e na tela principal) e também são aplicadas ao vídeo da cena com o olhar (<code class="notranslate">pov_gaze.avi</code>) gerado no processamento. A escolha fica salva nas preferências para as próximas sessões. Os dados numéricos não mudam: os arquivos CSV continuam com todos os modelos.</div>`;
+        if (plotsTitle) plotsTitle.before(gd); else calSection.appendChild(gd);
+      }
+
       // Box: dados ao vivo via LSL (fim da seção Gravação).
       const recSection = doc.querySelector('#gravacao');
       if (recSection && !recSection.querySelector('.ams-lsl-box')) {
@@ -568,7 +588,7 @@
       doc.documentElement.classList.add('ams-doc', 'ams-manual');
       [['preconnect', 'https://fonts.googleapis.com'],
        ['stylesheet', 'https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500;600&display=swap'],
-       ['stylesheet', 'docs-theme.css?v=11'],
+       ['stylesheet', 'docs-theme.css?v=12'],
        ['icon', 'favicon.ico'],
        ['apple-touch-icon', 'apple-touch-icon.png']].forEach(([rel, href]) => {
         const l = doc.createElement('link'); l.rel = rel; l.href = href; doc.head.appendChild(l);

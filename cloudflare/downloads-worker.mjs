@@ -5,7 +5,7 @@
      www.amsbrazil.com/AMS_CleanStart.zip  amsbrazil.com/AMS_CleanStart.zip
    NOVA VERSÃO DO INSTALADOR: troque só a TAG abaixo (e publique o .exe nesse release do GitHub). */
 
-const TAG = 'v1.2_beta';
+const TAG = 'v1.2.1_beta';
 const RELEASES = 'https://github.com/AMSBrazil/AMS-EyeTracker-Releases/releases/download/';
 
 // endereço no site  ->  arquivo no release ("tag/arquivo" fixa uma versão específica)

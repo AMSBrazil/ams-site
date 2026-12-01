@@ -208,3 +208,14 @@ html.ams-install{--ams-topbar-h:78px}
   .ams-install .nav-list a{white-space:nowrap}
 }
 @media print{.ams-install .ams-sidebar{display:none!important}.ams-install .ams-shell{display:block}}
+
+/* Guia: "Adaptive Motion Solutions" no topo, como no manual */
+.ams-install .eyebrow{display:inline-flex;align-items:center;gap:.45rem;margin-bottom:1.2rem;color:var(--ams-lime);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.ams-install .eyebrow::before{content:"";width:34px;height:2px;background:var(--ams-lime)}
+.ams-install .hero h1{margin-bottom:0}
+.ams-install .hero .lead{margin-top:1.5rem}
+/* Manual: caixa da exibição do olhar */
+.ams-manual .ams-gaze-display{margin:1.6rem 0;padding:1.2rem 1.35rem;border:1px solid var(--ams-line);border-left:4px solid var(--ams-lime);border-radius:14px;background:#fff}
+.ams-manual .ams-gaze-display h3{margin-top:0}
+.ams-manual .ams-gaze-display ul{line-height:1.65;padding-left:1.2rem}
+.ams-manual .ams-gaze-display .callout{margin-bottom:0}
