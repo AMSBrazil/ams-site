@@ -186,7 +186,7 @@ html.ams-manual body{background:linear-gradient(135deg,#f4f4f4 0%,#e7e7e7 100%) 
 /* Guia: menu lateral igual ao do manual (fixo à esquerda, destaca a seção atual) */
 .ams-install .hero-updated{margin:14px 0 0;color:#bdbdbd;font-size:15px}
 .ams-install .topbar-inner{max-width:1460px}
-html.ams-install{--ams-topbar-h:78px}
+html.ams-install{--ams-topbar-h:71px}
 .ams-install .ams-shell{display:grid;grid-template-columns:270px minmax(0,1fr);max-width:1460px;margin:0 auto}
 .ams-install .ams-shell-main{min-width:0}
 .ams-install .ams-sidebar{position:sticky;top:var(--ams-topbar-h,86px);align-self:start;height:calc(100vh - var(--ams-topbar-h,86px));overflow:auto;padding:1.5rem 1rem 2rem;background:#fff;border-right:1px solid var(--ams-line)}
@@ -202,7 +202,7 @@ html.ams-install{--ams-topbar-h:78px}
 .ams-install .doc-section h2[id]{scroll-margin-top:100px}
 @media (max-width:900px){
   .ams-install .ams-shell{display:block}
-  .ams-install .ams-sidebar{position:sticky;top:70px;z-index:15;height:auto;padding:.5rem .6rem;border-right:0;border-bottom:1px solid var(--ams-line);overflow-x:auto}
+  .ams-install .ams-sidebar{position:sticky;top:71px;z-index:15;height:auto;padding:.5rem .6rem;border-right:0;border-bottom:1px solid var(--ams-line);overflow-x:auto}
   .ams-install .sidebar-label{display:none}
   .ams-install .nav-list{display:flex;gap:.3rem;width:max-content}
   .ams-install .nav-list a{white-space:nowrap}
@@ -219,3 +219,15 @@ html.ams-install{--ams-topbar-h:78px}
 .ams-manual .ams-gaze-display h3{margin-top:0}
 .ams-manual .ams-gaze-display ul{line-height:1.65;padding-left:1.2rem}
 .ams-manual .ams-gaze-display .callout{margin-bottom:0}
+
+/* Guia: botão verde para o manual (igual ao botão do manual para o guia) */
+.ams-install .ams-manual-btn{display:inline-flex;align-items:center;margin-top:14px;padding:.5rem .85rem;border-radius:999px;background:var(--ams-lime);color:#111;font-size:.82rem;font-weight:600;text-decoration:none}
+.ams-install .ams-manual-btn:hover{filter:brightness(1.08)}
+/* Guia: barra superior com as mesmas medidas do manual (logo 44 px, fontes e alturas) */
+.ams-install .topbar-inner{min-height:71px;padding-top:.7rem;padding-bottom:.7rem;box-sizing:border-box}
+.ams-install .brand{gap:.72rem}
+.ams-install .brand-logo{width:44px;height:44px}
+.ams-install .brand-name{font-size:16px;font-weight:500;line-height:1.1}
+.ams-install .brand-sub{font-size:12px;line-height:1.1;margin-top:3px}
+.ams-install .topbar .langBtn{line-height:1.65}
+.ams-install .topbar .small-btn{font-size:16px;font-weight:400;line-height:1.65}

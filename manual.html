@@ -554,16 +554,70 @@
         gd.className = 'ams-gaze-display';
         gd.id = 'exibicao-do-olhar';
         gd.innerHTML = `
-          <h3>Exibição do olhar (<span class="notranslate">Gaze display</span>)</h3>
-          <p>Depois do <strong>Process</strong>, aparece o botão <strong class="notranslate">Gaze display</strong> na janela de calibração. Ele abre um painel para escolher como o olhar é desenhado sobre a imagem da câmera de cena:</p>
+          <h3>Exibição do olhar</h3>
+          <p>Após processar a calibração, o sistema disponibiliza uma opção para personalizar a projeção do olhar na tela, no botão <strong>Exibição do olhar</strong>:</p>
           <ul>
-            <li><strong>Quais modelos aparecem:</strong> marque <strong class="notranslate">Standard</strong> (amarelo) e/ou <strong class="notranslate">Robust</strong> (roxo). É possível exibir os dois, apenas um ou nenhum. O <strong class="notranslate">Aptag</strong>, quando usado, aparece sempre.</li>
-            <li><strong class="notranslate">Size</strong>: tamanho do círculo do olhar, de 6 a 60 px.</li>
-            <li><strong class="notranslate">Opacity</strong>: transparência do preenchimento do círculo, de 5% a 100%.</li>
-            <li><strong class="notranslate">Reset</strong>: volta ao padrão (os dois modelos, 20 px e 60%).</li>
+            <li><strong>Quais modelos aparecem:</strong> marque <strong>Standard</strong> (amarelo) e/ou <strong>Robust</strong> (roxo). É possível exibir os dois, apenas um ou nenhum. O <strong>Aptag</strong>, quando usado, aparece sempre.</li>
+            <li><strong>Tamanho:</strong> tamanho do círculo do olhar, de 6 a 60 px.</li>
+            <li><strong>Opacidade:</strong> transparência do preenchimento do círculo, de 5% a 100%.</li>
+            <li><strong>Restaurar:</strong> volta ao padrão (os dois modelos, 20 px e 60%).</li>
           </ul>
-          <div class="callout warning"><strong>Vale para a visualização e para a gravação:</strong> as mudanças aparecem na hora no preview (na calibração e na tela principal) e também são aplicadas ao vídeo da cena com o olhar (<code class="notranslate">pov_gaze.avi</code>) gerado no processamento. A escolha fica salva nas preferências para as próximas sessões. Os dados numéricos não mudam: os arquivos CSV continuam com todos os modelos.</div>`;
+          <div class="callout warning"><strong>Vale para a visualização e para a gravação:</strong> as mudanças aparecem na hora na tela (na calibração e na tela principal) e também são aplicadas ao vídeo da cena com o olhar (<code class="notranslate">pov_gaze.avi</code>) gerado no processamento. A escolha fica salva para as próximas sessões. Os dados numéricos não mudam: os arquivos CSV continuam com todos os modelos.</div>`;
         if (plotsTitle) plotsTitle.before(gd); else calSection.appendChild(gd);
+      }
+
+      // Nomes da interface em português (iguais aos do software); Standard e Robust ficam como estão.
+      {
+        const exact = {
+          'Accept': 'Aceitar', 'Calibrate': 'Calibrar', 'Cancel': 'Cancelar', 'Circularity': 'Circularidade',
+          'Confirm': 'Confirmar', 'Continue': 'Continuar', 'Eye': 'Olho', 'Gaze': 'Olhar', 'Head Pose': 'Pose da cabeça',
+          'Head pose': 'Pose da cabeça', 'Language': 'Idioma', 'Left eye': 'Olho esquerdo', 'Right eye': 'Olho direito',
+          'Load folder': 'Abrir pasta', 'Only raw data': 'Somente dados brutos', 'Pause preview': 'Pausar preview',
+          'Resume': 'Continuar', 'Preferences': 'Preferências', 'Recording folder': 'Pasta de gravação',
+          'Recording output': 'Saída da gravação', 'Process': 'Processar', 'Process raw data': 'Processar dados brutos',
+          'Pupil Data': 'Dados da pupila', 'REC': 'Gravar', 'Raw': 'Bruto', 'Record': 'Gravar', 'Reset': 'Reiniciar',
+          'Reset ALL to default': 'Restaurar tudo', 'Run': 'Iniciar', 'Save preview video': 'Salvar vídeo do preview',
+          'Start': 'Iniciar', 'Stop': 'Parar', 'Threshold': 'Limiar', 'Auto': 'Automático', 'points': 'pontos',
+          'off': 'desligado', 'on': 'ligado', 'ARMED': 'ARMADO', 'FAILED': 'FALHOU', 'Eye Setup': 'Ajuste dos olhos',
+          'Pupil setup': 'Ajuste dos olhos', 'Error report': 'Relatório de erro', 'Enable LSL mode': 'Ativar modo LSL',
+          'Head Pose Baseline': 'Referência da cabeça', 'Remove raw files after processing': 'Remover arquivos brutos ao concluir',
+          'Clear ROI L / Clear ROI R': 'Limpar ROI E / Limpar ROI D', 'Pick ROI L / Pick ROI R': 'Selecionar ROI E / Selecionar ROI D',
+          'Eye Setup → Accept': 'Ajuste dos olhos → Aceitar', 'Preferences → Recording folder': 'Preferências → Pasta de gravação',
+          'Error quiver — Standard': 'Mapa de erros — Standard', 'Error quiver — Robust': 'Mapa de erros — Robust'
+        };
+        const phrases = [
+          ['Headset mexeu?', 'Mudou a posição do Headset?'],
+          ['Pupil setup é opcional:', 'Ajuste dos olhos é opcional:'],
+          ['Eye Setup da calibração', 'Ajuste dos olhos da calibração'],
+          ['gerados após o Process', 'gerados após Processar'],
+          ['Also save CSV file:', 'Salvar também o arquivo CSV:'],
+          ['Eye movement (px):', 'Movimento ocular (px):'],
+          ['Gaze (world px):', 'Olhar (px da cena):'],
+          ['Head pose (IMU):', 'Pose da cabeça (IMU):'],
+          ['Pupil size (mm):', 'Tamanho da pupila (mm):'], ['Pupil size (px):', 'Tamanho da pupila (px):'],
+          ['Pupil (mm):', 'Pupila (mm):'], ['Pupil (px):', 'Pupila (px):'],
+          ['Quaternion head pose:', 'Pose da cabeça (quatérnio):'], ['Raw head pose:', 'Pose da cabeça bruta:'],
+          ['Game rotation vector:', 'Vetor de rotação sem magnetômetro:'], ['Rotation vector:', 'Vetor de rotação:'],
+          ['World camera preview / World camera recording:', 'Preview da câmera de cena / Gravação da câmera de cena:'],
+          ['Fixation:', 'Fixação:'], ['Saccades:', 'Sacadas:'], ['Raw:', 'Bruto:']
+        ];
+        const scope = doc.querySelector('main') || doc.body;
+        for (const el of Array.from(scope.querySelectorAll('strong, b, h3, h4, h5, th, .ams-ui-btn'))) {
+          if (el.closest('code, pre, .notranslate')) continue;
+          const walker = doc.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+          for (const n of nodes) {
+            if (n.parentElement && n.parentElement.closest('code, .notranslate')) continue;
+            let t = n.nodeValue;
+            const core = t.trim().replace(/:$/, '');
+            if (Object.prototype.hasOwnProperty.call(exact, core)) {
+              t = t.replace(core, exact[core]);
+            } else {
+              for (const [a, b] of phrases) if (t.includes(a)) t = t.split(a).join(b);
+            }
+            if (t !== n.nodeValue) n.nodeValue = t;
+          }
+        }
       }
 
       // Box: dados ao vivo via LSL (fim da seção Gravação).
@@ -576,8 +630,8 @@
           <h3>Dados ao vivo via LSL</h3>
           <p>O <strong>Lab Streaming Layer (LSL)</strong> é o padrão usado em pesquisa para transmitir dados ao vivo entre programas e computadores da mesma rede. Com o modo LSL ativado, o AMS Eye Tracker publica os dados durante a gravação, e qualquer programa compatível (Python, MATLAB, PsychoPy, LabRecorder, entre outros) pode recebê-los e sincronizá-los com outros sinais, como EEG e estímulos.</p>
           <ol>
-            <li>Em <strong>Preferences</strong>, ative o <strong>modo LSL</strong> e escolha as variáveis a enviar: pupila (mm ou px), movimento ocular, olhar e pose da cabeça.</li>
-            <li>Clique em <strong>Record</strong>. Os dados ficam disponíveis apenas enquanto a gravação estiver em andamento.</li>
+            <li>Em <strong>Preferências</strong>, ative o <strong>modo LSL</strong> e escolha as variáveis a enviar: pupila (mm ou px), movimento ocular, olhar e pose da cabeça.</li>
+            <li>Clique em <strong>Gravar</strong>. Os dados ficam disponíveis apenas enquanto a gravação estiver em andamento.</li>
             <li>No seu programa, procure os streams pelo nome: <code class="notranslate">AMS_Pupil_LEFT</code>, <code class="notranslate">AMS_Pupil_RIGHT</code>, <code class="notranslate">AMS_Gaze</code> e <code class="notranslate">AMS_HeadPose</code>.</li>
           </ol>
           <p class="ams-lsl-more">Códigos de exemplo em Python e MATLAB estão disponíveis no <a href="eyetracker/install/#proximas-atualizacoes">Guia de instalação</a>.</p>`;
@@ -588,7 +642,7 @@
       doc.documentElement.classList.add('ams-doc', 'ams-manual');
       [['preconnect', 'https://fonts.googleapis.com'],
        ['stylesheet', 'https://fonts.googleapis.com/css2?family=Anton&family=Lexend:wght@400;500;600&display=swap'],
-       ['stylesheet', 'docs-theme.css?v=12'],
+       ['stylesheet', 'docs-theme.css?v=13'],
        ['icon', 'favicon.ico'],
        ['apple-touch-icon', 'apple-touch-icon.png']].forEach(([rel, href]) => {
         const l = doc.createElement('link'); l.rel = rel; l.href = href; doc.head.appendChild(l);
