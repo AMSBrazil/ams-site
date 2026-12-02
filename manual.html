@@ -566,6 +566,24 @@
         if (plotsTitle) plotsTitle.before(gd); else calSection.appendChild(gd);
       }
 
+      // Configuração pupilar: botão "Trocar esquerdo/direito" na tabela de botões.
+      {
+        const sec = doc.querySelector('#ajuste');
+        const row = sec && Array.from(sec.querySelectorAll('tr')).find(tr => /Clear ROI/i.test(tr.textContent || ''));
+        if (row && !sec.querySelector('.ams-swap-row')) {
+          const tr = doc.createElement('tr');
+          tr.className = 'ams-swap-row';
+          tr.innerHTML = '<td><strong>Trocar esquerdo/direito</strong></td><td>Inverte a discriminação de lado das câmeras pupilares, quando a imagem do olho esquerdo aparecer como direito (e vice-versa).</td>';
+          row.after(tr);
+        }
+      }
+      // Calibração aprovada: fechar pelo botão Sair.
+      for (const c of Array.from(doc.querySelectorAll('.callout'))) {
+        if (/Calibração aprovada/.test(c.textContent || '')) {
+          c.innerHTML = c.innerHTML.replace(/feche a janela pelo\s*(<strong>)?\s*X\s*(<\/strong>)?/, 'feche a janela pressionando o botão <strong>Sair</strong>');
+        }
+      }
+
       // Nomes da interface em português (iguais aos do software); Standard e Robust ficam como estão.
       {
         const exact = {
