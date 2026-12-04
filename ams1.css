@@ -428,3 +428,16 @@ footer{background:#000;color:#9a9a92;font-size:13px;padding:28px 0}
 /* aplicações: linha de exemplos */
 .app .appEx{margin-top:12px;font-size:15px;line-height:1.5;color:#6b675e;font-style:italic;max-width:42ch}
 .app .appEx strong{font-style:normal;font-weight:500;color:var(--ink)}
+/* round37: no celular, Sobre/Contato e Download/Manual sempre lado a lado */
+.mast-nav{flex-wrap:nowrap;flex-shrink:0}
+.mast-nav a{white-space:nowrap}
+.specsDocs{flex-wrap:nowrap!important}
+.specsDocs .btn{white-space:nowrap;min-width:0}
+@media (max-width:420px){
+  .specsDocs{gap:8px!important}
+  .specsDocs .btn{padding-left:12px;padding-right:12px;font-size:13px}
+}
+@media (max-width:380px){
+  .mast-header .signature{min-width:0;flex-shrink:1}
+  .specsDocs .btn{padding-left:9px;padding-right:9px;font-size:12px}
+}
