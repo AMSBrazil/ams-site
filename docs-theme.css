@@ -231,3 +231,17 @@ html.ams-install{--ams-topbar-h:71px}
 .ams-install .brand-sub{font-size:12px;line-height:1.1;margin-top:3px}
 .ams-install .topbar .langBtn{line-height:1.65}
 .ams-install .topbar .small-btn{font-size:16px;font-weight:400;line-height:1.65}
+
+/* Guia: roadmap — versão atual em verde, próxima atualização em preto */
+.ams-install .roadmap-current{margin-top:18px;padding:22px;border-radius:18px;background:var(--ams-lime)}
+.ams-install .roadmap-current .version-badge.current-version{border-color:var(--ams-ink)}
+.ams-install .roadmap-current .feature-grid{margin-top:16px}
+.ams-install .roadmap-current .feature-card{border-color:rgba(13,13,11,.12)}
+.ams-install .official-release{background:var(--ams-ink);border:0;border-radius:18px}
+.ams-install .official-release .version-badge{background:var(--ams-lime);color:var(--ams-ink)}
+.ams-install .official-release .feature-card{background:#1c1c1a;border-color:#2e2e2b;color:#ecebe4}
+.ams-install .official-release .feature-card h3{color:#fff}
+.ams-install .official-release .feature-card p{color:#cfcdc5}
+.ams-install .official-release .feature-icon{background:var(--ams-lime);color:var(--ams-ink)}
+.ams-install .official-release .recall-banner{border:1px solid #3a3a36}
+@media (max-width:700px){.ams-install .roadmap-current{padding:14px;border-radius:14px}}
