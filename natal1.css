@@ -1,0 +1,31 @@
+/* Decoração de Natal (temporária) — chapéu na logo + flocos e estrelinhas caindo.
+   Para remover: apague as linhas de natal1.css e natal1.js em index.html e en/index.html.
+   O natal1.js só ativa entre 1/dez e 6/jan. */
+
+.xmas-badge{position:relative;display:inline-block;line-height:0;flex-shrink:0;font-style:normal;border:0;padding:0}
+.xmas-hat{position:absolute;left:-9%;top:-30%;width:112%;height:auto;transform:rotate(-8deg);transform-origin:45% 70%;
+  pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35));animation:xmasHat 3.4s ease-in-out infinite}
+@keyframes xmasHat{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(-4deg)}}
+
+.xmas-sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.xmas-flake{position:absolute;top:-24px;color:#fff;opacity:.9;user-select:none;
+  text-shadow:0 0 6px rgba(255,255,255,.55);animation:xmasFall linear forwards}
+.xmas-flake.star{color:#c8f500;text-shadow:0 0 8px rgba(200,245,0,.6)}
+@keyframes xmasFall{
+  0%{transform:translate(0,0) rotate(0)}
+  50%{transform:translate(var(--sway),52vh) rotate(160deg)}
+  100%{transform:translate(calc(var(--sway) * -.4),108vh) rotate(320deg);opacity:.15}
+}
+/* estrela cadente: cabeça brilhante + cauda, atravessando em diagonal para a esquerda e para baixo */
+.xmas-shoot{position:absolute;width:150px;height:2px;border-radius:2px;transform:rotate(-28deg);transform-origin:0 50%;
+  background:linear-gradient(90deg,#fff 0%,rgba(200,245,0,.9) 8%,rgba(200,245,0,0) 100%);opacity:0;
+  animation:xmasShoot 1.4s ease-out forwards}
+.xmas-shoot::before{content:"";position:absolute;left:-4px;top:-4px;width:10px;height:10px;border-radius:50%;
+  background:#fff;box-shadow:0 0 10px 4px rgba(255,255,255,.75),0 0 18px 8px rgba(200,245,0,.45)}
+@keyframes xmasShoot{
+  0%{opacity:0;translate:0 0}
+  12%{opacity:1}
+  100%{opacity:0;translate:-38vw 22vh}
+}
+@media (prefers-reduced-motion:reduce){.xmas-sky{display:none}.xmas-hat{animation:none}}
+@media print{.xmas-sky,.xmas-hat{display:none}}
